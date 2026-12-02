@@ -39,7 +39,7 @@
   <!-- Preload Hero Image -->
   <link rel="preload" as="image" href="/assets/img/dishes/pizza-roquette.webp" type="image/webp">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/style.css?v=4">
 
   <!-- Structured Data: Restaurant -->
   <script type="application/ld+json">
@@ -61,7 +61,7 @@
     "priceRange": "€€",
     "currenciesAccepted": "EUR",
     "paymentAccepted": "Espèces, Carte Bancaire, Visa, Mastercard",
-    "acceptsReservations": "https://little-italy-carpentras.eatbu.com/",
+    "acceptsReservations": "https://littleitalycarpentras.fr/#reserver",
     "hasMenu": "https://littleitalycarpentras.fr/#carte",
     "address": {
       "@type": "PostalAddress",
@@ -138,7 +138,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>04 90 28 18 62</span>
         </a>
-        <a class="btn btn-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookShort">Réserver</a>
+        <a class="btn btn-primary" href="#reserver" data-i18n="bookShort">Réserver</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -160,7 +160,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookOnline">Réserver en ligne</a>
+          <a class="btn btn-primary btn-lg" href="#reserver" data-i18n="bookOnline">Réserver en ligne</a>
           <a class="btn btn-light-outline btn-lg" href="#carte" data-i18n="viewMenu">Découvrir la carte</a>
         </div>
 
@@ -257,7 +257,7 @@
             </div>
             <div class="menu-toolbar-actions">
               <button id="print-menu-btn" class="btn btn-dark-outline btn-sm" type="button" data-i18n="printMenu">Imprimer / PDF</button>
-              <a class="btn btn-primary btn-sm" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookTable">Réserver une table</a>
+              <a class="btn btn-primary btn-sm" href="#reserver" data-i18n="bookTable">Réserver une table</a>
             </div>
           </div>
         </div>
@@ -570,6 +570,85 @@
       </div>
     </section>
 
+    <!-- Native Reservation Section -->
+    <section id="reserver" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="bookEyebrow">Réservation</span>
+          <h2 data-i18n="bookTitle">Réserver une table</h2>
+          <p data-i18n="bookLead">Envoyez votre demande en quelques secondes — nous vous confirmons votre table par e-mail rapidement. Pour les groupes de plus de 8 personnes, appelez le 04 90 28 18 62.</p>
+        </div>
+
+        <div class="booking-card">
+          <form id="booking-form" class="booking-form" novalidate>
+            <!-- Honeypot field -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="booking-website">Site web</label>
+              <input id="booking-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="booking-grid">
+              <div class="form-field">
+                <label for="booking-date" data-i18n="fieldDate">Date</label>
+                <input id="booking-date" name="date" type="date" required>
+                <small id="booking-date-hint" class="field-hint"></small>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-time" data-i18n="fieldTime">Heure</label>
+                <select id="booking-time" name="time" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-guests" data-i18n="fieldGuests">Personnes</label>
+                <select id="booking-guests" name="guests" required>
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="booking-grid booking-grid-3">
+              <div class="form-field">
+                <label for="booking-name" data-i18n="fieldName">Nom complet</label>
+                <input id="booking-name" name="name" type="text" autocomplete="name" required placeholder="Jean Dupont">
+              </div>
+
+              <div class="form-field">
+                <label for="booking-phone" data-i18n="fieldPhone">Téléphone</label>
+                <input id="booking-phone" name="phone" type="tel" autocomplete="tel" required placeholder="06 12 34 56 78">
+              </div>
+
+              <div class="form-field">
+                <label for="booking-email" data-i18n="fieldEmail">E-mail</label>
+                <input id="booking-email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.fr">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="booking-notes" data-i18n="fieldNotes">Message ou demande particulière (optionnel)</label>
+              <textarea id="booking-notes" name="notes" rows="2" maxlength="400" placeholder="Allergies, chaise haute, terrasse…"></textarea>
+            </div>
+
+            <div id="booking-feedback" class="booking-feedback" role="status" aria-live="polite" hidden></div>
+
+            <div class="booking-submit-row">
+              <button id="booking-submit" class="btn btn-primary btn-lg" type="submit" data-i18n="bookSubmit">Envoyer la demande</button>
+              <p class="booking-phone-alt" data-i18n="bookPhoneAlt">
+                Pour le jour même ou +8 pers. : <a href="tel:+33490281862">04 90 28 18 62</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- Hours, Location & Contact -->
     <section id="horaires" class="section section-alt">
       <div class="container">
@@ -612,7 +691,7 @@
                 <span data-i18n="servicesVal">Sur place ou à emporter • Pas de livraison</span>
               </div>
               <div class="contact-actions">
-                <a class="btn btn-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookOnline">Réserver en ligne</a>
+                <a class="btn btn-primary" href="#reserver" data-i18n="bookOnline">Réserver en ligne</a>
                 <a class="btn btn-outline" href="tel:+33490281862" data-i18n="callBtn">Appeler</a>
                 <a class="btn btn-outline" href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" data-i18n="directionsBtn">Itinéraire</a>
               </div>
@@ -707,7 +786,7 @@
             <li><a href="#carte" data-i18n="navMenu">La Carte</a></li>
             <li><a href="#galerie" data-i18n="navGallery">Galerie</a></li>
             <li><a href="#horaires" data-i18n="navHours">Horaires &amp; Accès</a></li>
-            <li><a href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookOnline">Réserver en ligne</a></li>
+            <li><a href="#reserver" data-i18n="bookOnline">Réserver en ligne</a></li>
           </ul>
         </div>
 
@@ -731,7 +810,7 @@
   <!-- Sticky Mobile Bottom Action Bar -->
   <div class="mobile-bar" role="region" aria-label="Actions rapides">
     <a href="tel:+33490281862" data-i18n="callBtn">Appeler</a>
-    <a class="mobile-bar-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookShort">Réserver</a>
+    <a class="mobile-bar-primary" href="#reserver" data-i18n="bookShort">Réserver</a>
     <a href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" data-i18n="directionsBtn">Itinéraire</a>
   </div>
 
@@ -749,7 +828,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=4" defer></script>
+  <script src="/assets/js/main.js?v=5" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "30e8cfd6b0c049ff968c8683a19893fc"}'></script>
 </body>

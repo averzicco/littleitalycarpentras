@@ -119,6 +119,18 @@
       footerFollow: "Follow us",
       footerRights: "© Little Italy Carpentras — All rights reserved.",
       footerPayment: "Dine-in or takeaway • Checks & meal vouchers not accepted",
+      bookEyebrow: "Reservations",
+      bookTitle: "Book a table",
+      bookLead: "Send your request in seconds — we'll confirm your table by email shortly. For groups of more than 8 guests, please call 04 90 28 18 62.",
+      fieldDate: "Date",
+      fieldTime: "Time",
+      fieldGuests: "Guests",
+      fieldName: "Full name",
+      fieldPhone: "Phone",
+      fieldEmail: "Email",
+      fieldNotes: "Message or special request (optional)",
+      bookSubmit: "Send request",
+      bookPhoneAlt: "Same-day or 8+ guests: <a href=\"tel:+33490281862\">04 90 28 18 62</a>",
     },
   };
 
@@ -351,6 +363,7 @@
 
     updateOpeningStatus();
     renderAnnouncement();
+    populateTimeSlots();
     if (searchInput && searchInput.value.trim() !== "") {
       applyMenuFilters();
     }
@@ -665,6 +678,171 @@
     if (e.key === "ArrowLeft") stepLightbox(-1);
     if (e.key === "ArrowRight") stepLightbox(1);
   });
+
+  /* 8. Native Reservation Form (Option 1A — /api/reserve) */
+  const bookingForm = document.getElementById("booking-form");
+  const bookingDate = document.getElementById("booking-date");
+  const bookingTime = document.getElementById("booking-time");
+  const bookingDateHint = document.getElementById("booking-date-hint");
+  const bookingFeedback = document.getElementById("booking-feedback");
+  const bookingSubmit = document.getElementById("booking-submit");
+
+  const LUNCH_SLOTS = ["12:00", "12:30", "13:00", "13:30"];
+  const DINNER_SLOTS = ["18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30"];
+
+  function getParisDateIso(offsetDays = 0) {
+    const d = new Date(Date.now() + offsetDays * 86_400_000);
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Paris",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(d);
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    return `${map.year}-${map.month}-${map.day}`;
+  }
+
+  function populateTimeSlots() {
+    if (!bookingDate || !bookingTime) return;
+    const val = bookingDate.value;
+    const en = currentLang === "en";
+    bookingTime.innerHTML = "";
+    if (bookingDateHint) bookingDateHint.textContent = "";
+
+    if (!val) return;
+    const [y, m, d] = val.split("-").map(Number);
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+
+    if (dow === 1) {
+      bookingTime.disabled = true;
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = en ? "Closed on Mondays" : "Fermé le lundi";
+      bookingTime.appendChild(opt);
+      if (bookingDateHint) {
+        bookingDateHint.textContent = en
+          ? "We are closed on Mondays. Please pick another day."
+          : "Le restaurant est fermé le lundi. Choisissez un autre jour.";
+      }
+      return;
+    }
+
+    bookingTime.disabled = false;
+    if (dow !== 0) {
+      const lunchGroup = document.createElement("optgroup");
+      lunchGroup.label = en ? "Lunch (12:00 – 1:30 PM)" : "Midi (12h00 – 13h30)";
+      LUNCH_SLOTS.forEach((slot) => {
+        const opt = document.createElement("option");
+        opt.value = slot;
+        opt.textContent = slot.replace(":", "h");
+        lunchGroup.appendChild(opt);
+      });
+      bookingTime.appendChild(lunchGroup);
+    } else if (bookingDateHint) {
+      bookingDateHint.textContent = en
+        ? "Sundays: open for dinner only."
+        : "Dimanche : ouvert uniquement le soir.";
+    }
+
+    const dinnerGroup = document.createElement("optgroup");
+    dinnerGroup.label = en ? "Dinner (6:30 – 9:30 PM)" : "Soir (18h30 – 21h30)";
+    DINNER_SLOTS.forEach((slot) => {
+      const opt = document.createElement("option");
+      opt.value = slot;
+      opt.textContent = slot.replace(":", "h");
+      dinnerGroup.appendChild(opt);
+    });
+    bookingTime.appendChild(dinnerGroup);
+    bookingTime.value = "19:30";
+  }
+
+  if (bookingDate) {
+    const todayIso = getParisDateIso(0);
+    const maxIso = getParisDateIso(60);
+    bookingDate.min = todayIso;
+    bookingDate.max = maxIso;
+
+    // Default to today, or Tuesday if today is Monday
+    const [y, m, d] = todayIso.split("-").map(Number);
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    bookingDate.value = dow === 1 ? getParisDateIso(1) : todayIso;
+    populateTimeSlots();
+    bookingDate.addEventListener("change", populateTimeSlots);
+  }
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const en = currentLang === "en";
+      if (!bookingFeedback || !bookingSubmit) return;
+
+      bookingFeedback.hidden = true;
+      bookingFeedback.className = "booking-feedback";
+
+      const fd = new FormData(bookingForm);
+      const payload = {
+        date: String(fd.get("date") || ""),
+        time: String(fd.get("time") || ""),
+        guests: parseInt(String(fd.get("guests") || "2"), 10),
+        name: String(fd.get("name") || "").trim(),
+        phone: String(fd.get("phone") || "").trim(),
+        email: String(fd.get("email") || "").trim(),
+        notes: String(fd.get("notes") || "").trim(),
+        website: String(fd.get("website") || ""),
+        lang: currentLang,
+      };
+
+      if (!payload.date || !payload.time || !payload.name || !payload.phone || !payload.email) {
+        bookingFeedback.textContent = en
+          ? "Please fill in all required fields."
+          : "Veuillez remplir tous les champs obligatoires.";
+        bookingFeedback.classList.add("is-error");
+        bookingFeedback.hidden = false;
+        return;
+      }
+
+      const origLabel = bookingSubmit.textContent;
+      bookingSubmit.disabled = true;
+      bookingSubmit.textContent = en ? "Sending…" : "Envoi en cours…";
+
+      try {
+        const res = await fetch("/api/reserve", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          bookingFeedback.textContent = en
+            ? `Request #${data.id || ""} received! You will receive a confirmation email shortly.`
+            : `Demande #${data.id || ""} envoyée ! Vous recevrez un e-mail de confirmation très prochainement.`;
+          bookingFeedback.classList.add("is-success");
+          bookingFeedback.hidden = false;
+          bookingForm.reset();
+          bookingDate.value = getParisDateIso(0);
+          populateTimeSlots();
+        } else {
+          bookingFeedback.textContent =
+            data.error ||
+            (en
+              ? "Unable to send your request. Please call 04 90 28 18 62."
+              : "Impossible d'envoyer votre demande. Veuillez appeler le 04 90 28 18 62.");
+          bookingFeedback.classList.add("is-error");
+          bookingFeedback.hidden = false;
+        }
+      } catch (_) {
+        bookingFeedback.textContent = en
+          ? "Connection error. Please call 04 90 28 18 62 to book."
+          : "Erreur de connexion. Merci d'appeler le 04 90 28 18 62 pour réserver.";
+        bookingFeedback.classList.add("is-error");
+        bookingFeedback.hidden = false;
+      } finally {
+        bookingSubmit.disabled = false;
+        bookingSubmit.textContent = origLabel;
+      }
+    });
+  }
 
   /* Initialize saved language & opening status */
   try {

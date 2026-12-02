@@ -977,6 +977,117 @@ button {
 }
 
 /* ==========================================================================
+   Native Reservation Card
+   ========================================================================== */
+.booking-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  max-width: 820px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-md);
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--accent);
+  min-height: 1.1em;
+}
+
+.booking-feedback {
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.booking-feedback.is-success {
+  background: var(--olive-soft);
+  color: var(--olive);
+  border: 1px solid #b8d8be;
+}
+
+.booking-feedback.is-error {
+  background: #fdecec;
+  color: #a62626;
+  border: 1px solid #f3c1c1;
+}
+
+.booking-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.booking-phone-alt {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.booking-phone-alt a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ==========================================================================
    Hours, Location & Contact
    ========================================================================== */
 .info-grid {
@@ -1412,7 +1523,8 @@ button {
   .info-grid,
   .menu-grid,
   .footer-grid,
-  .highlights-grid {
+  .highlights-grid,
+  .booking-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1556,6 +1668,7 @@ button {
   .hero,
   #a-propos,
   #galerie,
+  #reserver,
   #avis,
   .map-column,
   .menu-controls,
