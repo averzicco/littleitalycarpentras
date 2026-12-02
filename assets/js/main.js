@@ -1,7 +1,375 @@
 (function () {
   "use strict";
 
-  /* 1. Mobile Navigation */
+  let currentLang = "fr";
+  let announcementData = null;
+
+  /* 1. Lightweight FR / EN Translations */
+  const i18n = {
+    en: {
+      skip: "Skip to main content",
+      brandSub: "Carpentras • Since 2013",
+      navAbout: "About",
+      navMenu: "Menu",
+      navGallery: "Gallery",
+      navHours: "Hours & Access",
+      navReviews: "Reviews",
+      bookShort: "Book",
+      bookOnline: "Book online",
+      bookTable: "Book a table",
+      viewMenu: "Explore the menu",
+      heroBadge: "Italian Restaurant & Pizzeria • Carpentras",
+      heroTitle: "All of Italy,<br>in a cozy spot",
+      heroLead: "Established in Carpentras since 2013, Little Italy serves simple, authentic Italian cuisine: homemade fresh pasta, pizzas, risotti, and desserts cooked to order with fresh ingredients.",
+      serviceMode: "Dine-in or takeaway (no delivery)",
+      aboutCaption: "<strong>Our dining room in Carpentras</strong> — Warm atmosphere, cooked to order for dine-in or takeaway.",
+      aboutEyebrow: "Our story",
+      aboutTitle: "Authentic Italian cuisine, cooked to order",
+      aboutText: "At Little Italy, every dish celebrates genuine Italian flavors: carefully selected ingredients, homemade fresh pasta and desserts, served in a friendly atmosphere.",
+      feat1Title: "High-quality ingredients",
+      feat1Desc: "Fresh produce and authentic Italian specialties selected with care.",
+      feat2Title: "Homemade & cooked to order",
+      feat2Desc: "Fresh pasta, bruschettas, pizzas, and risotti prepared on the spot.",
+      feat3Title: "Homemade desserts",
+      feat3Desc: "Amaretto tiramisu, citrus panna cotta, Piedmontese bunet & chocolate fondant.",
+      feat4Title: "Great value for money",
+      feat4Desc: "Generous, approachable Italian cooking for every appetite.",
+      feat5Title: "Attentive service",
+      feat5Desc: "A warm welcome and genuine care for every guest.",
+      feat6Title: "Dine-in or takeaway",
+      feat6Desc: "Enjoy in our dining room or take home (no delivery service).",
+      menuEyebrow: "The Menu",
+      menuTitle: "Our Italian specialties",
+      menuLead: "Every dish is freshly cooked to order with quality ingredients.",
+      tabEntrees: "Starters & Bruschettas",
+      tabPates: "Fresh Pasta",
+      tabRisotti: "Risotti",
+      tabPizzas: "31 cm Pizzas",
+      tabDesserts: "Desserts & Ice Cream",
+      tabBoissons: "Drinks & Wines",
+      titlePates: "Homemade Fresh Pasta",
+      titlePizzas: "31 cm Pizzas",
+      titleDesserts: "Homemade Desserts",
+      titleBoissons: "Drinks & Italian Wines",
+      filterAll: "All",
+      filterVeg: "Vegetarian",
+      filterTruffe: "Truffle",
+      filterFav: "House favorites",
+      printMenu: "Print / PDF",
+      menuEmpty: "No dishes match your search or filter.",
+      noteEntrees: "Toasted bread generously topped, oven-gratinated and served with fresh arugula.",
+      notePates: "All our pasta is fresh, homemade, and cooked to order.",
+      noteRisotti: "Creamy risotti prepared to order following Italian tradition.",
+      notePizzas: "On request, the pizza base (crème fraîche or tomato sauce) can be swapped at no extra charge.",
+      subGlaces: "Ice Cream",
+      noteGlaces: "Available flavors: vanilla, strawberry, chocolate, coffee, lemon.",
+      subSofts: "Soft Drinks & Italian Beer",
+      subHot: "Hot Drinks",
+      subAperitifs: "Aperitifs & Digestifs",
+      subVins: "Italian Wines",
+      wineCol: "Wine",
+      bottleCol: "Bottle 75cl",
+      pitcher50Col: "Pitcher 50cl",
+      pitcher25Col: "Pitcher 25cl",
+      glassCol: "Glass 12.5cl",
+      alcoholWarn: "Alcohol abuse is dangerous for your health, please consume in moderation.",
+      paymentNote: "<strong>Payment methods:</strong> Bank cards (CB, Visa, Mastercard) and cash accepted. Checks and meal vouchers (Titres-Restaurant) are not accepted.",
+      originalMenuLabel: "View the original French menu pages (click to enlarge):",
+      galleryEyebrow: "Gallery",
+      galleryTitle: "Our dishes & dining room",
+      galleryLead: "A glimpse of our freshly prepared Italian specialties and our cozy dining room in Carpentras.",
+      galleryFeatured: "Signature dishes",
+      galleryMoreDishes: "More specialties",
+      galleryRoom: "The restaurant",
+      infoEyebrow: "Practical info",
+      infoTitle: "Opening Hours & Access",
+      infoLead: "Find us in Carpentras, for dine-in or takeaway.",
+      hoursHeading: "Opening Hours",
+      dayMon: "Monday",
+      dayTue: "Tuesday",
+      dayWed: "Wednesday",
+      dayThu: "Thursday",
+      dayFri: "Friday",
+      daySat: "Saturday",
+      daySun: "Sunday",
+      closed: "Closed",
+      labelAddress: "Address:",
+      labelPhone: "Phone:",
+      labelServices: "Services:",
+      servicesVal: "Dine-in or takeaway • No delivery",
+      copyAddress: "Copy",
+      callBtn: "Call",
+      directionsBtn: "Directions",
+      openMaps: "Open in Google Maps →",
+      storefrontTitle: "Easy to spot on Avenue Pétrarque",
+      storefrontDesc: "Our corner storefront is at 58 Avenue Pétrarque, steps from Carpentras historic center.",
+      hl1Title: "Fresh pasta & homemade desserts",
+      hl1Desc: "Cooked to order with fresh Italian ingredients, from fresh pasta to homemade tiramisu.",
+      hl2Title: "Warm hospitality",
+      hl2Desc: "A friendly dining room and attentive team serving Carpentras since 2013.",
+      hl3Title: "Generous & approachable",
+      hl3Desc: "31 cm pizzas starting at €6.50 and truffle specialties, dine-in or takeaway.",
+      reviewsTitle: "Share your review of Little Italy",
+      reviewsText: "Your feedback means a lot to us and helps us keep improving. Take a moment to share your experience on your favorite platform.",
+      revGoogle: "Google Reviews",
+      revTripAdvisor: "TripAdvisor",
+      revFacebook: "Facebook Page",
+      footerTagline: "All of Italy in a cozy spot. Italian restaurant & pizzeria in Carpentras since 2013.",
+      footerNav: "Navigation",
+      footerFollow: "Follow us",
+      footerRights: "© Little Italy Carpentras — All rights reserved.",
+      footerPayment: "Dine-in or takeaway • Checks & meal vouchers not accepted",
+    },
+  };
+
+  // English menu translations (names, descriptions, badges, wines, gallery captions)
+  const menuEnNames = {
+    "Petite assiette de salade roquette": "Small Arugula Salad",
+    "Bruschetta tomates, mozzarella": "Tomato & Mozzarella Bruschetta",
+    "Bruschetta aux légumes": "Vegetable Bruschetta",
+    "Bruschetta avec mortadella": "Mortadella Bruschetta",
+    "Bruschetta chèvre et chorizo": "Goat Cheese & Chorizo Bruschetta",
+    "Bruschetta aux champignons, jambon et gorgonzola": "Mushroom, Ham & Gorgonzola Bruschetta",
+    "Bruschetta au saumon": "Salmon Bruschetta",
+    "Bruschetta aux fromages italiens": "Italian Cheeses Bruschetta",
+    "Bruschetta au magret": "Smoked Duck Breast Bruschetta",
+    "Bruschetta à la truffe et jambon cru": "Truffle & Cured Ham Bruschetta",
+    "Pâtes avec chorizo": "Pasta with Chorizo",
+    "Pâtes primavera": "Pasta Primavera",
+    "Pâtes aux anchois": "Pasta with Anchovies",
+    "Pâtes aux fromages italiens": "Four Italian Cheeses Pasta",
+    "Pâtes à la méditerranéenne": "Mediterranean Pasta",
+    "Pâtes ortolana": "Pasta Ortolana",
+    "Pâtes à la forestiera": "Pasta alla Forestiera",
+    "Pâtes Parma": "Pasta Parma",
+    "Pâtes saumon, courgettes et pistaches": "Salmon, Zucchini & Pistachio Pasta",
+    "Pâtes à la matesina": "Pasta alla Matesina",
+    "Pâtes à la truffe": "Truffle Pasta",
+    "Pâtes tartufata": "Pasta Tartufata",
+    "Risotto aux légumes": "Vegetable Risotto",
+    "Risotto magret de canard fumé et champignons": "Smoked Duck Breast & Mushroom Risotto",
+    "Risotto au saumon et anchois": "Salmon & Anchovy Risotto",
+    "Risotto speck et gorgonzola": "Speck & Gorgonzola Risotto",
+    "Risotto à la truffe": "Truffle Risotto",
+    "Pizza Jambon": "Ham Pizza",
+    "Pizza Champignons et Jambon": "Mushroom & Ham Pizza",
+    "Pizza Végétarienne": "Vegetarian Pizza",
+    "Pizza Trois Fromages": "Three Cheese Pizza",
+    "Pizza Roquette": "Arugula & Parma Ham Pizza (Roquette)",
+    "Pizza 3 Viandes": "Three Meats Pizza",
+    "Pizza Saumon": "Smoked Salmon Pizza",
+    "Pizza au magret": "Smoked Duck Breast Pizza",
+    "Pizza à la truffe": "Truffle Pizza",
+    "Panna Cotta à l’ancienne": "Traditional Panna Cotta",
+    "Fondant au chocolat à la noisette": "Hazelnut Chocolate Fondant",
+    "Assiette de fromages italiens": "Italian Cheese Plate",
+    "Coupe de glace 2 boules": "2-Scoop Ice Cream Sundae",
+    "Coupe de glace 3 boules": "3-Scoop Ice Cream Sundae",
+    "Sirop de fruits 20 cl": "Fruit Syrup 20cl",
+    "Jus de fruits (Multi-fruits) 20 cl": "Fruit Juice (Multi-fruit) 20cl",
+    "Bière italienne 33 cl": "Italian Beer 33cl",
+    "Café 6 cl": "Espresso 6cl",
+    "Thé 20 cl": "Tea 20cl",
+    "Pâtes montanara": "Pasta Montanara",
+    "Risotto au magret": "Smoked Duck Risotto",
+    "Bruschetta à la truffe": "Truffle Bruschetta",
+    "Tiramisù maison": "Homemade Tiramisù",
+    "Fondant au chocolat": "Chocolate Fondant",
+  };
+
+  const menuEnDescs = {
+    "Pain grillé garni de mozzarella et tomates, gratiné et accompagné de roquette.": "Toasted bread topped with mozzarella and tomatoes, oven-gratinated and served with arugula.",
+    "Pain grillé garni de légumes, gratiné et accompagné de roquette.": "Toasted bread topped with vegetables, oven-gratinated and served with arugula.",
+    "Pain grillé garni de mortadelle, tapenade d’olives, ricotta et pistaches, gratiné et accompagné de roquette.": "Toasted bread topped with mortadella, olive tapenade, ricotta and pistachios, gratinated and served with arugula.",
+    "Pain grillé garni de fromage de chèvre et chorizo, gratiné et accompagné de roquette.": "Toasted bread topped with goat cheese and chorizo, oven-gratinated and served with arugula.",
+    "Pain grillé garni de champignons, jambon et gorgonzola, gratiné et accompagné de roquette.": "Toasted bread topped with mushrooms, ham and gorgonzola, oven-gratinated and served with arugula.",
+    "Pain grillé garni de saumon et mozzarella, gratiné et accompagné de roquette.": "Toasted bread topped with salmon and mozzarella, oven-gratinated and served with arugula.",
+    "Pain grillé garni de gorgonzola, mozzarella et ricotta, gratiné et accompagné de roquette.": "Toasted bread topped with gorgonzola, mozzarella and ricotta, oven-gratinated and served with arugula.",
+    "Pain grillé garni de magret fumé, tomates séchées et mozzarella, gratiné et accompagné de roquette.": "Toasted bread topped with smoked duck breast, sun-dried tomatoes and mozzarella, gratinated and served with arugula.",
+    "Pain grillé garni de purée de champignons et truffe, jambon cru et mozzarella, gratiné et accompagné de roquette.": "Toasted bread topped with mushroom & truffle cream, cured ham and mozzarella, gratinated and served with arugula.",
+    "Chorizo, gorgonzola, sauce tomate et parmesan.": "Chorizo, gorgonzola, tomato sauce and parmesan.",
+    "Légumes de saison.": "Seasonal vegetables.",
+    "Anchois, tapenade d’olives et câpres.": "Anchovies, olive tapenade and capers.",
+    "Gorgonzola, ricotta, parmesan et mozzarella.": "Gorgonzola, ricotta, parmesan and mozzarella.",
+    "Courgettes, fromage de chèvre et tomates fraîches.": "Zucchini, goat cheese and fresh tomatoes.",
+    "Speck, artichauts, tomates séchées et câpres.": "Speck cured ham, artichokes, sun-dried tomatoes and capers.",
+    "Champignons, jambon cru et gorgonzola.": "Mushrooms, cured ham and gorgonzola.",
+    "Jambon cru, tomates séchées, chèvre et parmesan.": "Cured ham, sun-dried tomatoes, goat cheese and parmesan.",
+    "Saumon fumé, courgettes et pistaches.": "Smoked salmon, zucchini and pistachios.",
+    "Magret de canard fumé, ricotta et copeaux de parmesan.": "Smoked duck breast, ricotta and parmesan shavings.",
+    "Purée de champignons et truffe, copeaux de parmesan.": "Mushroom & truffle cream, parmesan shavings.",
+    "Purée de champignons et truffe, tomates séchées et pancetta.": "Mushroom & truffle cream, sun-dried tomatoes and pancetta.",
+    "Légumes frais de saison.": "Fresh seasonal vegetables.",
+    "Magret de canard fumé et champignons.": "Smoked duck breast and mushrooms.",
+    "Pancetta, artichauts, tapenade d’olives et parmesan.": "Pancetta, artichokes, olive tapenade and parmesan.",
+    "Saumon et anchois.": "Salmon and anchovies.",
+    "Speck et gorgonzola fondant.": "Speck cured ham and creamy gorgonzola.",
+    "Purée de champignons et truffe, parmesan et ricotta.": "Mushroom & truffle cream, parmesan and ricotta.",
+    "Sauce tomate, mozzarella.": "Tomato sauce, mozzarella.",
+    "Sauce tomate, mozzarella, jambon.": "Tomato sauce, mozzarella, ham.",
+    "Sauce tomate, mozzarella, jambon, champignons.": "Tomato sauce, mozzarella, ham, mushrooms.",
+    "Sauce tomate, mozzarella, jambon, œuf.": "Tomato sauce, mozzarella, ham, egg.",
+    "Sauce tomate, mozzarella, jambon, pancetta, oignons.": "Tomato sauce, mozzarella, ham, pancetta, onions.",
+    "Sauce tomate, mozzarella, chèvre, jambon, œuf.": "Tomato sauce, mozzarella, goat cheese, ham, egg.",
+    "Sauce tomate, mozzarella, gorgonzola, chorizo, champignons.": "Tomato sauce, mozzarella, gorgonzola, chorizo, mushrooms.",
+    "Sauce tomate, mozzarella, oignons, chorizo, poivrons.": "Tomato sauce, mozzarella, onions, chorizo, bell peppers.",
+    "Sauce tomate, mozzarella, courgettes, champignons, poivrons, oignons.": "Tomato sauce, mozzarella, zucchini, mushrooms, bell peppers, onions.",
+    "Sauce tomate, mozzarella, ricotta, gorgonzola.": "Tomato sauce, mozzarella, ricotta, gorgonzola.",
+    "Sauce tomate, mozzarella, jambon cru, roquette, copeaux de parmesan.": "Tomato sauce, mozzarella, cured ham, arugula, parmesan shavings.",
+    "Crème fraîche, mozzarella, jambon cru, jambon, chorizo.": "Crème fraîche, mozzarella, cured ham, ham, chorizo.",
+    "Crème fraîche, mozzarella, ricotta, speck, champignons, oignons.": "Crème fraîche, mozzarella, ricotta, speck, mushrooms, onions.",
+    "Crème fraîche, mozzarella, saumon fumé, tomate fraîche.": "Crème fraîche, mozzarella, smoked salmon, fresh tomato.",
+    "Sauce tomate, mozzarella, speck, gorgonzola, artichaut.": "Tomato sauce, mozzarella, speck, gorgonzola, artichoke.",
+    "Crème fraîche, mozzarella, pancetta, gorgonzola, courgettes, roquette.": "Crème fraîche, mozzarella, pancetta, gorgonzola, zucchini, arugula.",
+    "Crème fraîche, mozzarella, tapenade d’olives, courgettes, roquette et mortadelle.": "Crème fraîche, mozzarella, olive tapenade, zucchini, arugula and mortadella.",
+    "Sauce tomate, mozzarella, magret de canard fumé, chèvre, oignons, parmesan.": "Tomato sauce, mozzarella, smoked duck breast, goat cheese, onions, parmesan.",
+    "Crème fraîche, mozzarella, champignons, purée de champignons et truffe.": "Crème fraîche, mozzarella, mushrooms, mushroom & truffle cream.",
+    "Crème fraîche, mozzarella, saumon fumé, ricotta, roquette, courgettes et pistaches.": "Crème fraîche, mozzarella, smoked salmon, ricotta, arugula, zucchini and pistachios.",
+    "Crème fraîche, mozzarella, purée de champignons et truffe, chèvre, jambon cru, roquette.": "Crème fraîche, mozzarella, mushroom & truffle cream, goat cheese, cured ham, arugula.",
+    "Aromatisée aux agrumes.": "Infused with citrus.",
+    "Flan italien fait maison avec amaretti, amandes, raisins secs et rhum.": "Homemade Piedmontese custard with amaretti cookies, almonds, raisins and rum.",
+    "Aromatisé au café et Amaretto.": "Flavored with espresso and Amaretto.",
+    "Servi avec sa boule de glace vanille.": "Served with a scoop of vanilla ice cream.",
+    "Fraise, Pêche, Grenadine.": "Strawberry, Peach, Grenadine.",
+    "Peroni ou Moretti selon disponibilité.": "Peroni or Moretti subject to availability.",
+    "Le café décaféiné n’est pas disponible.": "Decaf coffee is not available.",
+    "Vin pétillant Lambrusco et sirop de pêche.": "Sparkling Lambrusco wine and peach syrup.",
+    "Vin pétillant Lambrusco et sirop de fraise.": "Sparkling Lambrusco wine and strawberry syrup.",
+    "Vin pétillant Lambrusco et sirop de grenadine.": "Sparkling Lambrusco wine and grenadine syrup.",
+    "Aperol Spritz et Prosecco.": "Aperol Spritz and Prosecco.",
+    "Eau-de-vie italienne.": "Italian grape brandy.",
+  };
+
+  const badgeEn = {
+    "Végétarien": "Vegetarian",
+    "Truffe": "Truffle",
+    "Coup de cœur": "Favorite",
+  };
+
+  const wineEn = {
+    "<strong>Rouge</strong> — Chianti D.O.C.G. « Torre degli Eremi » 2022": "<strong>Red</strong> — Chianti D.O.C.G. “Torre degli Eremi” 2022",
+    "<strong>Rouge</strong> — Montepulciano d’Abruzzo D.O.C. « Torre degli Eremi » 2021": "<strong>Red</strong> — Montepulciano d’Abruzzo D.O.C. “Torre degli Eremi” 2021",
+    "<strong>Rouge</strong> — Vin rouge italien « Vallefiore »": "<strong>Red</strong> — Italian Red Wine “Vallefiore”",
+    "<strong>Blanc</strong> — Pinot Grigio delle Venezie I.G.T. « Le Colline dei Filari » 2023": "<strong>White</strong> — Pinot Grigio delle Venezie I.G.T. “Le Colline dei Filari” 2023",
+    "<strong>Blanc</strong> — Vin blanc italien « Vallefiore »": "<strong>White</strong> — Italian White Wine “Vallefiore”",
+    "<strong>Rosé</strong> — Rosato delle Venezie I.G.T. « Le Colline dei Filari » 2023": "<strong>Rosé</strong> — Rosato delle Venezie I.G.T. “Le Colline dei Filari” 2023",
+  };
+
+  // Save original French HTML/text for reversible FR <-> EN toggling
+  const frOriginals = new Map();
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    frOriginals.set(el, el.innerHTML);
+  });
+
+  const menuTextOriginals = [];
+  document.querySelectorAll(".menu-item-name").forEach((el) => {
+    const firstNode = el.firstChild;
+    if (firstNode && firstNode.nodeType === Node.TEXT_NODE) {
+      const fr = firstNode.nodeValue.trim();
+      if (menuEnNames[fr]) {
+        menuTextOriginals.push({ type: "textNode", node: firstNode, fr, en: menuEnNames[fr], trail: el.children.length ? " " : "" });
+      }
+    }
+  });
+  document.querySelectorAll(".menu-item-desc").forEach((el) => {
+    const fr = el.textContent.trim();
+    if (menuEnDescs[fr]) {
+      menuTextOriginals.push({ type: "text", el, fr, en: menuEnDescs[fr] });
+    }
+  });
+  document.querySelectorAll(".dish-badge").forEach((el) => {
+    const fr = el.textContent.trim();
+    if (badgeEn[fr]) {
+      menuTextOriginals.push({ type: "text", el, fr, en: badgeEn[fr] });
+    }
+  });
+  document.querySelectorAll(".wine-table tbody td:first-child").forEach((el) => {
+    const fr = el.innerHTML.trim();
+    if (wineEn[fr]) {
+      menuTextOriginals.push({ type: "html", el, fr, en: wineEn[fr] });
+    }
+  });
+  document.querySelectorAll(".gallery-card-caption").forEach((el) => {
+    const fr = el.textContent.trim();
+    if (menuEnNames[fr]) {
+      menuTextOriginals.push({ type: "text", el, fr, en: menuEnNames[fr] });
+    }
+  });
+
+  function renderAnnouncement() {
+    const bar = document.getElementById("announcement-bar");
+    if (!bar || !announcementData || !announcementData.enabled) return;
+    const text = currentLang === "en" && announcementData.text_en
+      ? announcementData.text_en
+      : announcementData.text_fr;
+    if (text) {
+      bar.textContent = text;
+      bar.hidden = false;
+    }
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === "en" ? "en" : "fr";
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (currentLang === "en" && i18n.en[key]) {
+        el.innerHTML = i18n.en[key];
+      } else if (frOriginals.has(el)) {
+        el.innerHTML = frOriginals.get(el);
+      }
+    });
+
+    menuTextOriginals.forEach((item) => {
+      const val = currentLang === "en" ? item.en : item.fr;
+      if (item.type === "textNode") {
+        item.node.nodeValue = val + item.trail;
+      } else if (item.type === "html") {
+        item.el.innerHTML = val;
+      } else {
+        item.el.textContent = val;
+      }
+    });
+
+    const searchInputEl = document.getElementById("menu-search");
+    if (searchInputEl) {
+      searchInputEl.placeholder = currentLang === "en"
+        ? "Search a dish or ingredient (truffle, duck, salmon…)"
+        : "Rechercher un plat ou ingrédient (truffe, saumon…)";
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const active = btn.dataset.lang === currentLang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    try {
+      localStorage.setItem("littleitaly_lang", currentLang);
+    } catch (_) {}
+
+    updateOpeningStatus();
+    renderAnnouncement();
+    if (searchInput && searchInput.value.trim() !== "") {
+      applyMenuFilters();
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
+  /* 2. Optional Announcement Banner (/assets/announcement.json) */
+  fetch("/assets/announcement.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      announcementData = data;
+      renderAnnouncement();
+    })
+    .catch(() => {});
+
+  /* 3. Mobile Navigation */
   const navToggle = document.querySelector(".nav-toggle");
   const navLinks = document.getElementById("primary-nav");
 
@@ -20,7 +388,7 @@
     });
   }
 
-  /* 2. Live Open / Closed Status (Europe/Paris timezone) */
+  /* 4. Live Open / Closed Status (Europe/Paris timezone) */
   function updateOpeningStatus() {
     try {
       const now = new Date();
@@ -37,42 +405,39 @@
       const day = dayMap[map.weekday];
       const mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
 
-      // Highlight today's row
       document.querySelectorAll(".hours-list li[data-day]").forEach((li) => {
-        if (Number(li.dataset.day) === day) {
-          li.classList.add("is-today");
-        }
+        li.classList.toggle("is-today", Number(li.dataset.day) === day);
       });
 
-      // Schedule: Tue-Sat 12:00-14:00 & 18:30-22:00; Sun 18:30-22:00; Mon closed
+      const en = currentLang === "en";
       let isOpen = false;
-      let label = "Fermé actuellement";
+      let label = en ? "Currently closed" : "Fermé actuellement";
 
       if (day >= 2 && day <= 6) {
         if (mins >= 12 * 60 && mins < 14 * 60) {
           isOpen = true;
-          label = "Ouvert • jusqu'à 14h00";
+          label = en ? "Open now • until 2:00 PM" : "Ouvert • jusqu'à 14h00";
         } else if (mins >= 18 * 60 + 30 && mins < 22 * 60) {
           isOpen = true;
-          label = "Ouvert • jusqu'à 22h00";
+          label = en ? "Open now • until 10:00 PM" : "Ouvert • jusqu'à 22h00";
         } else if (mins < 12 * 60) {
-          label = "Fermé • ouvre à 12h00";
+          label = en ? "Closed • opens at 12:00 PM" : "Fermé • ouvre à 12h00";
         } else if (mins < 18 * 60 + 30) {
-          label = "Fermé • ouvre à 18h30";
+          label = en ? "Closed • opens at 6:30 PM" : "Fermé • ouvre à 18h30";
         } else {
-          label = "Fermé • réouverture demain";
+          label = en ? "Closed • reopens tomorrow" : "Fermé • réouverture demain";
         }
       } else if (day === 0) {
         if (mins >= 18 * 60 + 30 && mins < 22 * 60) {
           isOpen = true;
-          label = "Ouvert • jusqu'à 22h00";
+          label = en ? "Open now • until 10:00 PM" : "Ouvert • jusqu'à 22h00";
         } else if (mins < 18 * 60 + 30) {
-          label = "Fermé • ouvre à 18h30";
+          label = en ? "Closed • opens at 6:30 PM" : "Fermé • ouvre à 18h30";
         } else {
-          label = "Fermé • réouverture mardi 12h00";
+          label = en ? "Closed • reopens Tue 12:00 PM" : "Fermé • réouverture mardi 12h00";
         }
       } else {
-        label = "Fermé le lundi • ouvre mardi 12h00";
+        label = en ? "Closed Mondays • opens Tue 12:00 PM" : "Fermé le lundi • ouvre mardi 12h00";
       }
 
       document.querySelectorAll("[data-open-status]").forEach((el) => {
@@ -80,18 +445,17 @@
         el.classList.toggle("is-open", isOpen);
         el.classList.toggle("is-closed", !isOpen);
       });
-    } catch (_) {
-      // Fallback gracefully if Intl timezone is unavailable
-    }
+    } catch (_) {}
   }
-  updateOpeningStatus();
 
-  /* 3. Interactive Menu Tabs & Search */
+  /* 5. Interactive Menu Tabs, Dietary Filters, Search & Print */
   const tabs = document.querySelectorAll(".menu-tab");
   const panels = document.querySelectorAll(".menu-panel");
+  const filterChips = document.querySelectorAll(".filter-chip");
   const searchInput = document.getElementById("menu-search");
   const emptyState = document.getElementById("menu-empty");
   let activeTabId = tabs[0]?.dataset.tab || "entrees";
+  let activeFilter = "all";
 
   function showTab(tabId) {
     activeTabId = tabId;
@@ -105,16 +469,6 @@
     });
   }
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      if (searchInput && searchInput.value.trim() !== "") {
-        searchInput.value = "";
-        filterMenu("");
-      }
-      showTab(tab.dataset.tab);
-    });
-  });
-
   function normalizeText(str) {
     return str
       .toLowerCase()
@@ -122,16 +476,14 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
-  function filterMenu(query) {
-    const q = normalizeText(query.trim());
-    if (!q) {
+  function applyMenuFilters() {
+    const q = normalizeText((searchInput?.value || "").trim());
+    const filtering = q !== "" || activeFilter !== "all";
+
+    if (!filtering) {
       panels.forEach((panel) => {
-        panel.querySelectorAll(".menu-group").forEach((g) => {
-          g.style.display = "";
-        });
-        panel.querySelectorAll(".menu-item, .wine-table tbody tr").forEach((row) => {
-          row.style.display = "";
-        });
+        panel.querySelectorAll(".menu-group").forEach((g) => (g.style.display = ""));
+        panel.querySelectorAll(".menu-item, .wine-table tbody tr").forEach((row) => (row.style.display = ""));
       });
       showTab(activeTabId);
       if (emptyState) emptyState.style.display = "none";
@@ -141,25 +493,33 @@
     let totalMatches = 0;
     panels.forEach((panel) => {
       let panelMatches = 0;
+      const matchesRow = (row) => {
+        const textOk = !q || normalizeText(row.textContent).includes(q);
+        const tags = (row.dataset.tags || "").split(/\s+/);
+        const tagOk = activeFilter === "all" || tags.includes(activeFilter);
+        return textOk && tagOk;
+      };
+
       const groups = panel.querySelectorAll(".menu-group");
       if (groups.length > 0) {
         groups.forEach((group) => {
           let groupMatches = 0;
           group.querySelectorAll(".menu-item, .wine-table tbody tr").forEach((row) => {
-            const match = normalizeText(row.textContent).includes(q);
-            row.style.display = match ? "" : "none";
-            if (match) groupMatches++;
+            const ok = matchesRow(row);
+            row.style.display = ok ? "" : "none";
+            if (ok) groupMatches++;
           });
           group.style.display = groupMatches > 0 ? "" : "none";
           panelMatches += groupMatches;
         });
       } else {
         panel.querySelectorAll(".menu-item, .wine-table tbody tr").forEach((row) => {
-          const match = normalizeText(row.textContent).includes(q);
-          row.style.display = match ? "" : "none";
-          if (match) panelMatches++;
+          const ok = matchesRow(row);
+          row.style.display = ok ? "" : "none";
+          if (ok) panelMatches++;
         });
       }
+
       panel.classList.toggle("is-active", panelMatches > 0);
       totalMatches += panelMatches;
     });
@@ -174,27 +534,100 @@
     }
   }
 
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeTabId = tab.dataset.tab;
+      if (searchInput) searchInput.value = "";
+      activeFilter = "all";
+      filterChips.forEach((c) => c.classList.toggle("is-active", c.dataset.filter === "all"));
+      applyMenuFilters();
+    });
+  });
+
+  filterChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeFilter = chip.dataset.filter || "all";
+      filterChips.forEach((c) => c.classList.toggle("is-active", c === chip));
+      applyMenuFilters();
+    });
+  });
+
   if (searchInput) {
-    searchInput.addEventListener("input", (e) => filterMenu(e.target.value));
+    searchInput.addEventListener("input", applyMenuFilters);
   }
 
-  /* 4. Lightbox for Gallery & Original Menu Pages */
+  const printBtn = document.getElementById("print-menu-btn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => window.print());
+  }
+
+  /* 6. One-tap Copy Address */
+  const copyBtn = document.getElementById("copy-address-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const text = copyBtn.dataset.copy || "";
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = currentLang === "en" ? "Copied!" : "Copié !";
+        copyBtn.classList.add("is-copied");
+        setTimeout(() => {
+          copyBtn.textContent = currentLang === "en" ? "Copy" : orig;
+          copyBtn.classList.remove("is-copied");
+        }, 1800);
+      } catch (_) {}
+    });
+  }
+
+  /* 7. Lightbox with Prev/Next Navigation & Keyboard/Swipe */
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxCounter = document.getElementById("lightbox-counter");
   const lightboxClose = document.querySelector(".lightbox-close");
-  let lastFocused = null;
+  const lightboxPrev = document.querySelector(".lightbox-prev");
+  const lightboxNext = document.querySelector(".lightbox-next");
 
-  function openLightbox(src, caption) {
-    if (!lightbox || !lightboxImg) return;
+  let galleryItems = [];
+  let currentIndex = 0;
+  let lastFocused = null;
+  let touchStartX = 0;
+
+  function renderLightboxItem() {
+    const item = galleryItems[currentIndex];
+    if (!item || !lightboxImg) return;
+    lightboxImg.src = item.dataset.lightbox;
+    lightboxImg.alt = item.dataset.caption || "";
+    if (lightboxCaption) lightboxCaption.textContent = item.dataset.caption || "";
+    if (lightboxCounter) {
+      lightboxCounter.textContent = galleryItems.length > 1
+        ? `${currentIndex + 1} / ${galleryItems.length}`
+        : "";
+    }
+    const showNav = galleryItems.length > 1;
+    if (lightboxPrev) lightboxPrev.style.display = showNav ? "flex" : "none";
+    if (lightboxNext) lightboxNext.style.display = showNav ? "flex" : "none";
+  }
+
+  function openLightbox(trigger) {
+    if (!lightbox) return;
     lastFocused = document.activeElement;
-    lightboxImg.src = src;
-    lightboxImg.alt = caption || "";
-    if (lightboxCaption) lightboxCaption.textContent = caption || "";
+    const group = trigger.dataset.gallery;
+    galleryItems = group
+      ? Array.from(document.querySelectorAll(`[data-lightbox][data-gallery="${group}"]`))
+      : [trigger];
+    currentIndex = Math.max(0, galleryItems.indexOf(trigger));
+    renderLightboxItem();
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     lightboxClose?.focus();
+  }
+
+  function stepLightbox(delta) {
+    if (galleryItems.length < 2) return;
+    currentIndex = (currentIndex + delta + galleryItems.length) % galleryItems.length;
+    renderLightboxItem();
   }
 
   function closeLightbox() {
@@ -206,18 +639,42 @@
   }
 
   document.querySelectorAll("[data-lightbox]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      openLightbox(trigger.dataset.lightbox, trigger.dataset.caption || "");
-    });
+    trigger.addEventListener("click", () => openLightbox(trigger));
   });
 
   lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => stepLightbox(-1));
+  lightboxNext?.addEventListener("click", () => stepLightbox(1));
+
   lightbox?.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
+
+  lightbox?.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  lightbox?.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 45) stepLightbox(dx > 0 ? -1 : 1);
+  }, { passive: true });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox?.classList.contains("is-open")) {
-      closeLightbox();
-    }
+    if (!lightbox?.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
   });
+
+  /* Initialize saved language & opening status */
+  try {
+    const saved = localStorage.getItem("littleitaly_lang");
+    if (saved === "en") {
+      applyLanguage("en");
+    } else {
+      updateOpeningStatus();
+    }
+  } catch (_) {
+    updateOpeningStatus();
+  }
 })();

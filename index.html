@@ -39,7 +39,7 @@
   <!-- Preload Hero Image -->
   <link rel="preload" as="image" href="/assets/img/dishes/pizza-roquette.webp" type="image/webp">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
 
   <!-- Structured Data: Restaurant -->
   <script type="application/ld+json">
@@ -52,8 +52,8 @@
     "url": "https://littleitalycarpentras.fr/",
     "image": [
       "https://littleitalycarpentras.fr/assets/img/dishes/pizza-roquette.webp",
-      "https://littleitalycarpentras.fr/assets/img/restaurant/salle-5.webp",
-      "https://littleitalycarpentras.fr/assets/img/restaurant/salle-1.webp"
+      "https://littleitalycarpentras.fr/assets/img/restaurant/salle-1.webp",
+      "https://littleitalycarpentras.fr/assets/img/restaurant/salle-5.webp"
     ],
     "logo": "https://littleitalycarpentras.fr/assets/img/logo.png",
     "telephone": "+33490281862",
@@ -99,39 +99,46 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+  <a class="skip-link" href="#contenu-principal" data-i18n="skip">Aller au contenu principal</a>
 
   <div class="tricolore-bar" aria-hidden="true">
     <span></span><span></span><span></span>
   </div>
 
+  <!-- Optional Announcement Banner (controlled by /assets/announcement.json) -->
+  <div id="announcement-bar" class="announcement-bar" role="status" hidden></div>
+
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#accueil" aria-label="Little Italy Carpentras — Accueil">
-        <img class="brand-logo" src="/assets/img/logo.png" alt="Logo Little Italy Carpentras" width="64" height="36">
+        <img class="brand-logo" src="/assets/img/logo.png" alt="Logo Little Italy Carpentras" width="60" height="33">
         <span class="brand-text">
           <span class="brand-name">Little Italy</span>
-          <span class="brand-sub">Carpentras • Depuis 2013</span>
+          <span class="brand-sub" data-i18n="brandSub">Carpentras • Depuis 2013</span>
         </span>
       </a>
 
       <nav aria-label="Navigation principale">
         <ul id="primary-nav" class="nav-links">
-          <li><a href="#a-propos">À propos</a></li>
-          <li><a href="#carte">La Carte</a></li>
-          <li><a href="#galerie">Galerie</a></li>
-          <li><a href="#horaires">Horaires &amp; Accès</a></li>
-          <li><a href="#avis">Avis</a></li>
+          <li><a href="#a-propos" data-i18n="navAbout">À propos</a></li>
+          <li><a href="#carte" data-i18n="navMenu">La Carte</a></li>
+          <li><a href="#galerie" data-i18n="navGallery">Galerie</a></li>
+          <li><a href="#horaires" data-i18n="navHours">Horaires &amp; Accès</a></li>
+          <li><a href="#avis" data-i18n="navReviews">Avis</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Langue / Language">
+          <button class="lang-btn is-active" type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <a class="phone-link" href="tel:+33490281862" aria-label="Appeler Little Italy au 04 90 28 18 62">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>04 90 28 18 62</span>
         </a>
-        <a class="btn btn-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer">Réserver</a>
+        <a class="btn btn-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookShort">Réserver</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -146,15 +153,15 @@
       <div class="hero-overlay" aria-hidden="true"></div>
 
       <div class="container hero-content">
-        <div class="hero-badge">Restaurant Pizzeria Italien • Carpentras</div>
-        <h1>Toute l’Italie,<br>en plus petit</h1>
-        <p class="hero-lead">
+        <div class="hero-badge" data-i18n="heroBadge">Restaurant Pizzeria Italien • Carpentras</div>
+        <h1 data-i18n="heroTitle">Toute l’Italie,<br>en plus petit</h1>
+        <p class="hero-lead" data-i18n="heroLead">
           Installé à Carpentras depuis 2013, Little Italy vous propose une cuisine italienne simple et authentique : pâtes fraîches faites maison, pizzas, risotti et desserts préparés à la minute avec des produits frais.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer">Réserver en ligne</a>
-          <a class="btn btn-light-outline btn-lg" href="#carte">Découvrir la carte</a>
+          <a class="btn btn-primary btn-lg" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookOnline">Réserver en ligne</a>
+          <a class="btn btn-light-outline btn-lg" href="#carte" data-i18n="viewMenu">Découvrir la carte</a>
         </div>
 
         <div class="hero-meta">
@@ -163,7 +170,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             58 Avenue Pétrarque, 84200 Carpentras
           </span>
-          <span class="hero-meta-item">Sur place ou à emporter (pas de livraison)</span>
+          <span class="hero-meta-item" data-i18n="serviceMode">Sur place ou à emporter (pas de livraison)</span>
         </div>
       </div>
     </section>
@@ -173,43 +180,43 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-media">
-            <img src="/assets/img/restaurant/salle-5.webp" alt="Façade du restaurant italien Little Italy au 58 Avenue Pétrarque à Carpentras" width="1024" height="809" loading="lazy">
-            <div class="about-caption">
-              <strong>58 Avenue Pétrarque, Carpentras</strong> — Cuisine préparée à la minute, sur place ou à emporter.
+            <img src="/assets/img/restaurant/salle-1.webp" alt="Salle chaleureuse aux murs terracotta du restaurant Little Italy à Carpentras" width="1024" height="771" loading="lazy">
+            <div class="about-caption" data-i18n="aboutCaption">
+              <strong>Notre salle à Carpentras</strong> — Ambiance conviviale, cuisine préparée à la minute sur place ou à emporter.
             </div>
           </div>
 
           <div>
-            <span class="section-eyebrow">Notre maison</span>
-            <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.15;margin:0 0 14px;">Cuisine typique italienne, préparée à la minute</h2>
-            <p style="color:var(--text-muted);margin:0 0 12px;">
+            <span class="section-eyebrow" data-i18n="aboutEyebrow">Notre maison</span>
+            <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.15;margin:0 0 14px;" data-i18n="aboutTitle">Cuisine typique italienne, préparée à la minute</h2>
+            <p style="color:var(--text-muted);margin:0 0 12px;" data-i18n="aboutText">
               Chez Little Italy, chaque assiette célèbre les vraies saveurs de l’Italie sans artifice : des ingrédients rigoureusement sélectionnés, des pâtes fraîches et des desserts faits maison, servis dans une ambiance conviviale.
             </p>
 
             <div class="features-grid">
               <div class="feature-card">
-                <h3>Produits de haute qualité</h3>
-                <p>Ingrédients frais et spécialités italiennes sélectionnés avec soin.</p>
+                <h3 data-i18n="feat1Title">Produits de haute qualité</h3>
+                <p data-i18n="feat1Desc">Ingrédients frais et spécialités italiennes sélectionnés avec soin.</p>
               </div>
               <div class="feature-card">
-                <h3>Fait maison &amp; à la minute</h3>
-                <p>Pâtes fraîches, bruschettas, pizzas et risotti préparés à la commande.</p>
+                <h3 data-i18n="feat2Title">Fait maison &amp; à la minute</h3>
+                <p data-i18n="feat2Desc">Pâtes fraîches, bruschettas, pizzas et risotti préparés à la commande.</p>
               </div>
               <div class="feature-card">
-                <h3>Desserts faits maison</h3>
-                <p>Tiramisù à l’Amaretto, panna cotta aux agrumes, bunet et fondant.</p>
+                <h3 data-i18n="feat3Title">Desserts faits maison</h3>
+                <p data-i18n="feat3Desc">Tiramisù à l’Amaretto, panna cotta aux agrumes, bunet et fondant.</p>
               </div>
               <div class="feature-card">
-                <h3>Excellent rapport qualité-prix</h3>
-                <p>Une cuisine généreuse et accessible pour tous les appétits.</p>
+                <h3 data-i18n="feat4Title">Excellent rapport qualité-prix</h3>
+                <p data-i18n="feat4Desc">Une cuisine généreuse et accessible pour tous les appétits.</p>
               </div>
               <div class="feature-card">
-                <h3>Service attentif</h3>
-                <p>Une grande attention portée à l’accueil et au bien-être de nos clients.</p>
+                <h3 data-i18n="feat5Title">Service attentif</h3>
+                <p data-i18n="feat5Desc">Une grande attention portée à l’accueil et au bien-être de nos clients.</p>
               </div>
               <div class="feature-card">
-                <h3>Sur place ou à emporter</h3>
-                <p>Dégustez en salle ou emportez chez vous (livraison non disponible).</p>
+                <h3 data-i18n="feat6Title">Sur place ou à emporter</h3>
+                <p data-i18n="feat6Desc">Dégustez en salle ou emportez chez vous (livraison non disponible).</p>
               </div>
             </div>
           </div>
@@ -221,19 +228,26 @@
     <section id="carte" class="section section-dark">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">La Carte</span>
-          <h2>Nos spécialités italiennes</h2>
-          <p>Tous nos plats sont préparés à la minute avec des produits frais.</p>
+          <span class="section-eyebrow" data-i18n="menuEyebrow">La Carte</span>
+          <h2 data-i18n="menuTitle">Nos spécialités italiennes</h2>
+          <p data-i18n="menuLead">Tous nos plats sont préparés à la minute avec des produits frais.</p>
         </div>
 
         <div class="menu-controls">
           <div class="menu-tabs" role="tablist" aria-label="Catégories de la carte">
-            <button id="tab-entrees" class="menu-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-entrees" data-tab="entrees">Entrées &amp; Bruschettas</button>
-            <button id="tab-pates" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pates" data-tab="pates">Pâtes Fraîches</button>
-            <button id="tab-risotti" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-risotti" data-tab="risotti">Risotti</button>
-            <button id="tab-pizzas" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pizzas" data-tab="pizzas">Pizzas Ø 31 cm</button>
-            <button id="tab-desserts" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-desserts" data-tab="desserts">Desserts &amp; Glaces</button>
-            <button id="tab-boissons" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-boissons" data-tab="boissons">Boissons &amp; Vins</button>
+            <button id="tab-entrees" class="menu-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-entrees" data-tab="entrees" data-i18n="tabEntrees">Entrées &amp; Bruschettas</button>
+            <button id="tab-pates" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pates" data-tab="pates" data-i18n="tabPates">Pâtes Fraîches</button>
+            <button id="tab-risotti" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-risotti" data-tab="risotti" data-i18n="tabRisotti">Risotti</button>
+            <button id="tab-pizzas" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pizzas" data-tab="pizzas" data-i18n="tabPizzas">Pizzas Ø 31 cm</button>
+            <button id="tab-desserts" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-desserts" data-tab="desserts" data-i18n="tabDesserts">Desserts &amp; Glaces</button>
+            <button id="tab-boissons" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-boissons" data-tab="boissons" data-i18n="tabBoissons">Boissons &amp; Vins</button>
+          </div>
+
+          <div class="menu-filters" role="group" aria-label="Filtres rapides">
+            <button class="filter-chip is-active" type="button" data-filter="all" data-i18n="filterAll">Tout</button>
+            <button class="filter-chip" type="button" data-filter="veg" data-i18n="filterVeg">Végétarien</button>
+            <button class="filter-chip" type="button" data-filter="truffe" data-i18n="filterTruffe">À la truffe</button>
+            <button class="filter-chip" type="button" data-filter="fav" data-i18n="filterFav">Coups de cœur</button>
           </div>
 
           <div class="menu-toolbar">
@@ -241,70 +255,73 @@
               <svg class="menu-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <input id="menu-search" class="menu-search" type="search" placeholder="Rechercher un plat ou ingrédient (truffe, saumon…)" aria-label="Rechercher dans la carte">
             </div>
-            <a class="btn btn-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer">Réserver une table</a>
+            <div class="menu-toolbar-actions">
+              <button id="print-menu-btn" class="btn btn-dark-outline btn-sm" type="button" data-i18n="printMenu">Imprimer / PDF</button>
+              <a class="btn btn-primary btn-sm" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookTable">Réserver une table</a>
+            </div>
           </div>
         </div>
 
-        <p id="menu-empty" class="menu-empty">Aucun plat ne correspond à votre recherche.</p>
+        <p id="menu-empty" class="menu-empty" data-i18n="menuEmpty">Aucun plat ne correspond à votre recherche.</p>
 
         <!-- Panel: Entrées -->
         <div id="panel-entrees" class="menu-panel is-active" role="tabpanel" aria-labelledby="tab-entrees">
-          <h3 class="menu-category-title">Entrées &amp; Bruschettas</h3>
-          <p class="menu-category-note">Pain grillé généreusement garni, gratiné au four et accompagné de roquette fraîche.</p>
+          <h3 class="menu-category-title" data-i18n="tabEntrees">Entrées &amp; Bruschettas</h3>
+          <p class="menu-category-note" data-i18n="noteEntrees">Pain grillé généreusement garni, gratiné au four et accompagné de roquette fraîche.</p>
           <div class="menu-grid">
-            <div class="menu-item"><div><p class="menu-item-name">Petite assiette de salade roquette</p></div><span class="menu-item-price">4,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Bruschetta tomates, mozzarella</p><p class="menu-item-desc">Pain grillé garni de mozzarella et tomates, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">8,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Bruschetta aux légumes</p><p class="menu-item-desc">Pain grillé garni de légumes, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">9,00 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Petite assiette de salade roquette <span class="dish-badge dish-badge-veg">Végétarien</span></p></div><span class="menu-item-price">4,50 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Bruschetta tomates, mozzarella <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Pain grillé garni de mozzarella et tomates, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">8,50 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Bruschetta aux légumes <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Pain grillé garni de légumes, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">9,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Bruschetta avec mortadella</p><p class="menu-item-desc">Pain grillé garni de mortadelle, tapenade d’olives, ricotta et pistaches, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">9,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Bruschetta chèvre et chorizo</p><p class="menu-item-desc">Pain grillé garni de fromage de chèvre et chorizo, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">9,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Bruschetta aux champignons, jambon et gorgonzola</p><p class="menu-item-desc">Pain grillé garni de champignons, jambon et gorgonzola, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">9,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Bruschetta au saumon</p><p class="menu-item-desc">Pain grillé garni de saumon et mozzarella, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">10,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Bruschetta aux fromages italiens</p><p class="menu-item-desc">Pain grillé garni de gorgonzola, mozzarella et ricotta, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">10,00 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Bruschetta aux fromages italiens <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Pain grillé garni de gorgonzola, mozzarella et ricotta, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">10,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Bruschetta au magret</p><p class="menu-item-desc">Pain grillé garni de magret fumé, tomates séchées et mozzarella, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">12,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Bruschetta à la truffe et jambon cru</p><p class="menu-item-desc">Pain grillé garni de purée de champignons et truffe, jambon cru et mozzarella, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">12,90 €</span></div>
+            <div class="menu-item" data-tags="truffe fav"><div><p class="menu-item-name">Bruschetta à la truffe et jambon cru <span class="dish-badge dish-badge-truffe">Truffe</span></p><p class="menu-item-desc">Pain grillé garni de purée de champignons et truffe, jambon cru et mozzarella, gratiné et accompagné de roquette.</p></div><span class="menu-item-price">12,90 €</span></div>
           </div>
         </div>
 
         <!-- Panel: Pâtes -->
         <div id="panel-pates" class="menu-panel" role="tabpanel" aria-labelledby="tab-pates">
-          <h3 class="menu-category-title">Pâtes Fraîches Maison</h3>
-          <p class="menu-category-note">Toutes nos pâtes sont fraîches, faites maison et cuisinées à la minute.</p>
+          <h3 class="menu-category-title" data-i18n="titlePates">Pâtes Fraîches Maison</h3>
+          <p class="menu-category-note" data-i18n="notePates">Toutes nos pâtes sont fraîches, faites maison et cuisinées à la minute.</p>
           <div class="menu-grid">
             <div class="menu-item"><div><p class="menu-item-name">Pâtes avec chorizo</p><p class="menu-item-desc">Chorizo, gorgonzola, sauce tomate et parmesan.</p></div><span class="menu-item-price">11,80 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pâtes primavera</p><p class="menu-item-desc">Légumes de saison.</p></div><span class="menu-item-price">12,50 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Pâtes primavera <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Légumes de saison.</p></div><span class="menu-item-price">12,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pâtes aux anchois</p><p class="menu-item-desc">Anchois, tapenade d’olives et câpres.</p></div><span class="menu-item-price">13,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pâtes aux fromages italiens</p><p class="menu-item-desc">Gorgonzola, ricotta, parmesan et mozzarella.</p></div><span class="menu-item-price">13,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pâtes à la méditerranéenne</p><p class="menu-item-desc">Courgettes, fromage de chèvre et tomates fraîches.</p></div><span class="menu-item-price">14,00 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Pâtes aux fromages italiens <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Gorgonzola, ricotta, parmesan et mozzarella.</p></div><span class="menu-item-price">13,50 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Pâtes à la méditerranéenne <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Courgettes, fromage de chèvre et tomates fraîches.</p></div><span class="menu-item-price">14,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pâtes ortolana</p><p class="menu-item-desc">Speck, artichauts, tomates séchées et câpres.</p></div><span class="menu-item-price">14,80 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pâtes à la forestiera</p><p class="menu-item-desc">Champignons, jambon cru et gorgonzola.</p></div><span class="menu-item-price">14,80 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pâtes Parma</p><p class="menu-item-desc">Jambon cru, tomates séchées, chèvre et parmesan.</p></div><span class="menu-item-price">15,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pâtes saumon, courgettes et pistaches</p><p class="menu-item-desc">Saumon fumé, courgettes et pistaches.</p></div><span class="menu-item-price">15,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pâtes à la matesina</p><p class="menu-item-desc">Magret de canard fumé, ricotta et copeaux de parmesan.</p></div><span class="menu-item-price">15,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pâtes à la truffe</p><p class="menu-item-desc">Purée de champignons et truffe, copeaux de parmesan.</p></div><span class="menu-item-price">16,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pâtes tartufata</p><p class="menu-item-desc">Purée de champignons et truffe, tomates séchées et pancetta.</p></div><span class="menu-item-price">17,50 €</span></div>
+            <div class="menu-item" data-tags="fav"><div><p class="menu-item-name">Pâtes à la matesina <span class="dish-badge dish-badge-fav">Coup de cœur</span></p><p class="menu-item-desc">Magret de canard fumé, ricotta et copeaux de parmesan.</p></div><span class="menu-item-price">15,50 €</span></div>
+            <div class="menu-item" data-tags="veg truffe fav"><div><p class="menu-item-name">Pâtes à la truffe <span class="dish-badge dish-badge-truffe">Truffe</span> <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Purée de champignons et truffe, copeaux de parmesan.</p></div><span class="menu-item-price">16,50 €</span></div>
+            <div class="menu-item" data-tags="truffe"><div><p class="menu-item-name">Pâtes tartufata <span class="dish-badge dish-badge-truffe">Truffe</span></p><p class="menu-item-desc">Purée de champignons et truffe, tomates séchées et pancetta.</p></div><span class="menu-item-price">17,50 €</span></div>
           </div>
         </div>
 
         <!-- Panel: Risotti -->
         <div id="panel-risotti" class="menu-panel" role="tabpanel" aria-labelledby="tab-risotti">
           <h3 class="menu-category-title">Risotti</h3>
-          <p class="menu-category-note">Risotti crémeux préparés à la minute selon la tradition italienne.</p>
+          <p class="menu-category-note" data-i18n="noteRisotti">Risotti crémeux préparés à la minute selon la tradition italienne.</p>
           <div class="menu-grid">
-            <div class="menu-item"><div><p class="menu-item-name">Risotto aux légumes</p><p class="menu-item-desc">Légumes frais de saison.</p></div><span class="menu-item-price">13,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Risotto magret de canard fumé et champignons</p><p class="menu-item-desc">Magret de canard fumé et champignons.</p></div><span class="menu-item-price">14,00 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Risotto aux légumes <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Légumes frais de saison.</p></div><span class="menu-item-price">13,50 €</span></div>
+            <div class="menu-item" data-tags="fav"><div><p class="menu-item-name">Risotto magret de canard fumé et champignons <span class="dish-badge dish-badge-fav">Coup de cœur</span></p><p class="menu-item-desc">Magret de canard fumé et champignons.</p></div><span class="menu-item-price">14,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Risotto alla molisana</p><p class="menu-item-desc">Pancetta, artichauts, tapenade d’olives et parmesan.</p></div><span class="menu-item-price">14,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Risotto au saumon et anchois</p><p class="menu-item-desc">Saumon et anchois.</p></div><span class="menu-item-price">15,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Risotto speck et gorgonzola</p><p class="menu-item-desc">Speck et gorgonzola fondant.</p></div><span class="menu-item-price">15,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Risotto à la truffe</p><p class="menu-item-desc">Purée de champignons et truffe, parmesan et ricotta.</p></div><span class="menu-item-price">16,00 €</span></div>
+            <div class="menu-item" data-tags="veg truffe fav"><div><p class="menu-item-name">Risotto à la truffe <span class="dish-badge dish-badge-truffe">Truffe</span> <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Purée de champignons et truffe, parmesan et ricotta.</p></div><span class="menu-item-price">16,00 €</span></div>
           </div>
         </div>
 
         <!-- Panel: Pizzas -->
         <div id="panel-pizzas" class="menu-panel" role="tabpanel" aria-labelledby="tab-pizzas">
-          <h3 class="menu-category-title">Pizzas de Ø 31 cm</h3>
-          <p class="menu-category-note">Sur demande, la base de la pizza choisie (crème fraîche ou sauce tomate) peut être modifiée sans supplément.</p>
+          <h3 class="menu-category-title" data-i18n="titlePizzas">Pizzas de Ø 31 cm</h3>
+          <p class="menu-category-note" data-i18n="notePizzas">Sur demande, la base de la pizza choisie (crème fraîche ou sauce tomate) peut être modifiée sans supplément.</p>
           <div class="menu-grid">
-            <div class="menu-item"><div><p class="menu-item-name">Pizza Margherita</p><p class="menu-item-desc">Sauce tomate, mozzarella.</p></div><span class="menu-item-price">6,50 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Pizza Margherita <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Sauce tomate, mozzarella.</p></div><span class="menu-item-price">6,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Jambon</p><p class="menu-item-desc">Sauce tomate, mozzarella, jambon.</p></div><span class="menu-item-price">7,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Champignons et Jambon</p><p class="menu-item-desc">Sauce tomate, mozzarella, jambon, champignons.</p></div><span class="menu-item-price">8,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Calzone</p><p class="menu-item-desc">Sauce tomate, mozzarella, jambon, œuf.</p></div><span class="menu-item-price">9,00 €</span></div>
@@ -312,9 +329,9 @@
             <div class="menu-item"><div><p class="menu-item-name">Pizza Contadina</p><p class="menu-item-desc">Sauce tomate, mozzarella, chèvre, jambon, œuf.</p></div><span class="menu-item-price">9,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Gustosa</p><p class="menu-item-desc">Sauce tomate, mozzarella, gorgonzola, chorizo, champignons.</p></div><span class="menu-item-price">9,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Diavola</p><p class="menu-item-desc">Sauce tomate, mozzarella, oignons, chorizo, poivrons.</p></div><span class="menu-item-price">9,90 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pizza Végétarienne</p><p class="menu-item-desc">Sauce tomate, mozzarella, courgettes, champignons, poivrons, oignons.</p></div><span class="menu-item-price">10,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pizza Trois Fromages</p><p class="menu-item-desc">Sauce tomate, mozzarella, ricotta, gorgonzola.</p></div><span class="menu-item-price">10,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pizza Roquette</p><p class="menu-item-desc">Sauce tomate, mozzarella, jambon cru, roquette, copeaux de parmesan.</p></div><span class="menu-item-price">11,50 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Pizza Végétarienne <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Sauce tomate, mozzarella, courgettes, champignons, poivrons, oignons.</p></div><span class="menu-item-price">10,00 €</span></div>
+            <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Pizza Trois Fromages <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Sauce tomate, mozzarella, ricotta, gorgonzola.</p></div><span class="menu-item-price">10,50 €</span></div>
+            <div class="menu-item" data-tags="fav"><div><p class="menu-item-name">Pizza Roquette <span class="dish-badge dish-badge-fav">Coup de cœur</span></p><p class="menu-item-desc">Sauce tomate, mozzarella, jambon cru, roquette, copeaux de parmesan.</p></div><span class="menu-item-price">11,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza 3 Viandes</p><p class="menu-item-desc">Crème fraîche, mozzarella, jambon cru, jambon, chorizo.</p></div><span class="menu-item-price">11,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Ricotta</p><p class="menu-item-desc">Crème fraîche, mozzarella, ricotta, speck, champignons, oignons.</p></div><span class="menu-item-price">11,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Saumon</p><p class="menu-item-desc">Crème fraîche, mozzarella, saumon fumé, tomate fraîche.</p></div><span class="menu-item-price">11,80 €</span></div>
@@ -322,140 +339,140 @@
             <div class="menu-item"><div><p class="menu-item-name">Pizza Pancetta</p><p class="menu-item-desc">Crème fraîche, mozzarella, pancetta, gorgonzola, courgettes, roquette.</p></div><span class="menu-item-price">12,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Mortadella</p><p class="menu-item-desc">Crème fraîche, mozzarella, tapenade d’olives, courgettes, roquette et mortadelle.</p></div><span class="menu-item-price">12,00 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza au magret</p><p class="menu-item-desc">Sauce tomate, mozzarella, magret de canard fumé, chèvre, oignons, parmesan.</p></div><span class="menu-item-price">12,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pizza à la truffe</p><p class="menu-item-desc">Crème fraîche, mozzarella, champignons, purée de champignons et truffe.</p></div><span class="menu-item-price">12,50 €</span></div>
+            <div class="menu-item" data-tags="veg truffe fav"><div><p class="menu-item-name">Pizza à la truffe <span class="dish-badge dish-badge-truffe">Truffe</span> <span class="dish-badge dish-badge-veg">Végétarien</span></p><p class="menu-item-desc">Crème fraîche, mozzarella, champignons, purée de champignons et truffe.</p></div><span class="menu-item-price">12,50 €</span></div>
             <div class="menu-item"><div><p class="menu-item-name">Pizza Marinara</p><p class="menu-item-desc">Crème fraîche, mozzarella, saumon fumé, ricotta, roquette, courgettes et pistaches.</p></div><span class="menu-item-price">13,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Pizza Saporita</p><p class="menu-item-desc">Crème fraîche, mozzarella, purée de champignons et truffe, chèvre, jambon cru, roquette.</p></div><span class="menu-item-price">14,50 €</span></div>
+            <div class="menu-item" data-tags="truffe fav"><div><p class="menu-item-name">Pizza Saporita <span class="dish-badge dish-badge-truffe">Truffe</span></p><p class="menu-item-desc">Crème fraîche, mozzarella, purée de champignons et truffe, chèvre, jambon cru, roquette.</p></div><span class="menu-item-price">14,50 €</span></div>
           </div>
         </div>
 
         <!-- Panel: Desserts -->
         <div id="panel-desserts" class="menu-panel" role="tabpanel" aria-labelledby="tab-desserts">
-          <h3 class="menu-category-title">Desserts faits maison</h3>
+          <h3 class="menu-category-title" data-i18n="titleDesserts">Desserts faits maison</h3>
           <div class="menu-group">
             <div class="menu-grid">
-              <div class="menu-item"><div><p class="menu-item-name">Panna Cotta à l’ancienne</p><p class="menu-item-desc">Aromatisée aux agrumes.</p></div><span class="menu-item-price">6,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Bunet</p><p class="menu-item-desc">Flan italien fait maison avec amaretti, amandes, raisins secs et rhum.</p></div><span class="menu-item-price">6,50 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Tiramisù</p><p class="menu-item-desc">Aromatisé au café et Amaretto.</p></div><span class="menu-item-price">7,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Fondant au chocolat à la noisette</p><p class="menu-item-desc">Servi avec sa boule de glace vanille.</p></div><span class="menu-item-price">7,50 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Assiette de fromages italiens</p></div><span class="menu-item-price">7,50 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Panna Cotta à l’ancienne</p><p class="menu-item-desc">Aromatisée aux agrumes.</p></div><span class="menu-item-price">6,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Bunet</p><p class="menu-item-desc">Flan italien fait maison avec amaretti, amandes, raisins secs et rhum.</p></div><span class="menu-item-price">6,50 €</span></div>
+              <div class="menu-item" data-tags="veg fav"><div><p class="menu-item-name">Tiramisù <span class="dish-badge dish-badge-fav">Coup de cœur</span></p><p class="menu-item-desc">Aromatisé au café et Amaretto.</p></div><span class="menu-item-price">7,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Fondant au chocolat à la noisette</p><p class="menu-item-desc">Servi avec sa boule de glace vanille.</p></div><span class="menu-item-price">7,50 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Assiette de fromages italiens</p></div><span class="menu-item-price">7,50 €</span></div>
             </div>
           </div>
 
           <div class="menu-group">
-            <h4 class="menu-subhead">Glaces</h4>
-            <p class="menu-category-note">Parfums disponibles : vanille, fraise, chocolat, café, citron.</p>
+            <h4 class="menu-subhead" data-i18n="subGlaces">Glaces</h4>
+            <p class="menu-category-note" data-i18n="noteGlaces">Parfums disponibles : vanille, fraise, chocolat, café, citron.</p>
             <div class="menu-grid">
-              <div class="menu-item"><div><p class="menu-item-name">Coupe de glace 2 boules</p></div><span class="menu-item-price">4,20 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Coupe de glace 3 boules</p></div><span class="menu-item-price">5,20 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Coupe de glace 2 boules</p></div><span class="menu-item-price">4,20 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Coupe de glace 3 boules</p></div><span class="menu-item-price">5,20 €</span></div>
             </div>
           </div>
         </div>
 
         <!-- Panel: Boissons & Vins -->
         <div id="panel-boissons" class="menu-panel" role="tabpanel" aria-labelledby="tab-boissons">
-          <h3 class="menu-category-title">Boissons &amp; Vins Italiens</h3>
+          <h3 class="menu-category-title" data-i18n="titleBoissons">Boissons &amp; Vins Italiens</h3>
 
           <div class="menu-group">
-            <h4 class="menu-subhead">Boissons fraîches &amp; Bières</h4>
+            <h4 class="menu-subhead" data-i18n="subSofts">Boissons fraîches &amp; Bières</h4>
             <div class="menu-grid">
-              <div class="menu-item"><div><p class="menu-item-name">Evian 50 cl</p></div><span class="menu-item-price">2,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Sanpellegrino 50 cl</p></div><span class="menu-item-price">2,80 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Sanpellegrino 100 cl</p></div><span class="menu-item-price">4,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Sirop de fruits 20 cl</p><p class="menu-item-desc">Fraise, Pêche, Grenadine.</p></div><span class="menu-item-price">2,80 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Jus de fruits (Multi-fruits) 20 cl</p></div><span class="menu-item-price">3,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Ice Tea 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Coca-Cola / Coca-Cola Zéro 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Fanta 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Bière italienne 33 cl</p><p class="menu-item-desc">Peroni ou Moretti selon disponibilité.</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Evian 50 cl</p></div><span class="menu-item-price">2,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Sanpellegrino 50 cl</p></div><span class="menu-item-price">2,80 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Sanpellegrino 100 cl</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Sirop de fruits 20 cl</p><p class="menu-item-desc">Fraise, Pêche, Grenadine.</p></div><span class="menu-item-price">2,80 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Jus de fruits (Multi-fruits) 20 cl</p></div><span class="menu-item-price">3,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Ice Tea 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Coca-Cola / Coca-Cola Zéro 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Fanta 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Bière italienne 33 cl</p><p class="menu-item-desc">Peroni ou Moretti selon disponibilité.</p></div><span class="menu-item-price">4,00 €</span></div>
             </div>
           </div>
 
           <div class="menu-group">
-            <h4 class="menu-subhead">Boissons chaudes</h4>
+            <h4 class="menu-subhead" data-i18n="subHot">Boissons chaudes</h4>
             <div class="menu-grid">
-              <div class="menu-item"><div><p class="menu-item-name">Café 6 cl</p><p class="menu-item-desc">Le café décaféiné n’est pas disponible.</p></div><span class="menu-item-price">1,70 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Thé 20 cl</p></div><span class="menu-item-price">2,20 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Café 6 cl</p><p class="menu-item-desc">Le café décaféiné n’est pas disponible.</p></div><span class="menu-item-price">1,70 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Thé 20 cl</p></div><span class="menu-item-price">2,20 €</span></div>
             </div>
           </div>
 
           <div class="menu-group">
-            <h4 class="menu-subhead">Apéritifs &amp; Digestifs</h4>
+            <h4 class="menu-subhead" data-i18n="subAperitifs">Apéritifs &amp; Digestifs</h4>
             <div class="menu-grid">
-              <div class="menu-item"><div><p class="menu-item-name">Bellini 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de pêche.</p></div><span class="menu-item-price">4,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Rossini 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de fraise.</p></div><span class="menu-item-price">4,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Tintoretto 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de grenadine.</p></div><span class="menu-item-price">4,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Martini Blanc 12,5 cl</p></div><span class="menu-item-price">4,20 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Spritz 12,5 cl</p><p class="menu-item-desc">Aperol Spritz et Prosecco.</p></div><span class="menu-item-price">5,00 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Limoncello 10 cl</p></div><span class="menu-item-price">4,50 €</span></div>
-              <div class="menu-item"><div><p class="menu-item-name">Grappa 10 cl</p><p class="menu-item-desc">Eau-de-vie italienne.</p></div><span class="menu-item-price">5,50 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Bellini 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de pêche.</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Rossini 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de fraise.</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Tintoretto 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de grenadine.</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Martini Blanc 12,5 cl</p></div><span class="menu-item-price">4,20 €</span></div>
+              <div class="menu-item" data-tags="veg fav"><div><p class="menu-item-name">Spritz 12,5 cl</p><p class="menu-item-desc">Aperol Spritz et Prosecco.</p></div><span class="menu-item-price">5,00 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Limoncello 10 cl</p></div><span class="menu-item-price">4,50 €</span></div>
+              <div class="menu-item" data-tags="veg"><div><p class="menu-item-name">Grappa 10 cl</p><p class="menu-item-desc">Eau-de-vie italienne.</p></div><span class="menu-item-price">5,50 €</span></div>
             </div>
           </div>
 
           <div class="menu-group">
-            <h4 class="menu-subhead">Vins Italiens</h4>
+            <h4 class="menu-subhead" data-i18n="subVins">Vins Italiens</h4>
             <div class="wine-table-wrap">
               <table class="wine-table">
                 <thead>
                   <tr>
-                    <th>Vin</th>
-                    <th>Bouteille 75 cl</th>
-                    <th>Pichet 50 cl</th>
-                    <th>Pichet 25 cl</th>
-                    <th>Verre 12,5 cl</th>
+                    <th data-i18n="wineCol">Vin</th>
+                    <th data-i18n="bottleCol">Bouteille 75 cl</th>
+                    <th data-i18n="pitcher50Col">Pichet 50 cl</th>
+                    <th data-i18n="pitcher25Col">Pichet 25 cl</th>
+                    <th data-i18n="glassCol">Verre 12,5 cl</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
+                  <tr data-tags="veg">
                     <td><strong>Rouge</strong> — Chianti D.O.C.G. « Torre degli Eremi » 2022</td>
                     <td class="price-col">14,00 €</td><td>—</td><td>—</td><td>—</td>
                   </tr>
-                  <tr>
+                  <tr data-tags="veg">
                     <td><strong>Rouge</strong> — Montepulciano d’Abruzzo D.O.C. « Torre degli Eremi » 2021</td>
                     <td class="price-col">17,00 €</td><td>—</td><td>—</td><td>—</td>
                   </tr>
-                  <tr>
+                  <tr data-tags="veg">
                     <td><strong>Rouge</strong> — Vin rouge italien « Vallefiore »</td>
                     <td>—</td><td class="price-col">10,00 €</td><td class="price-col">7,50 €</td><td class="price-col">4,00 €</td>
                   </tr>
-                  <tr>
+                  <tr data-tags="veg">
                     <td><strong>Blanc</strong> — Pinot Grigio delle Venezie I.G.T. « Le Colline dei Filari » 2023</td>
                     <td class="price-col">13,50 €</td><td>—</td><td>—</td><td>—</td>
                   </tr>
-                  <tr>
+                  <tr data-tags="veg">
                     <td><strong>Blanc</strong> — Vin blanc italien « Vallefiore »</td>
                     <td>—</td><td class="price-col">8,50 €</td><td class="price-col">6,80 €</td><td class="price-col">3,80 €</td>
                   </tr>
-                  <tr>
+                  <tr data-tags="veg">
                     <td><strong>Rosé</strong> — Rosato delle Venezie I.G.T. « Le Colline dei Filari » 2023</td>
                     <td class="price-col">14,00 €</td><td class="price-col">9,50 €</td><td class="price-col">7,50 €</td><td class="price-col">4,00 €</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p style="font-size:0.82rem;color:var(--text-light-muted);margin-top:14px;">
+            <p style="font-size:0.82rem;color:var(--text-light-muted);margin-top:14px;" data-i18n="alcoholWarn">
               L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
             </p>
           </div>
         </div>
 
         <div class="menu-footnotes">
-          <div>
+          <div data-i18n="paymentNote">
             <strong>Moyens de paiement :</strong> Carte bancaire (CB, Visa, Mastercard) et espèces acceptées. Les chèques et les titres-restaurant (papier ou dématérialisés) ne sont pas acceptés.
           </div>
         </div>
 
         <div class="original-menu-bar">
-          <p style="font-size:0.88rem;color:var(--text-light-muted);margin:0;">Consulter la carte originale (cliquer pour agrandir) :</p>
+          <p style="font-size:0.88rem;color:var(--text-light-muted);margin:0;" data-i18n="originalMenuLabel">Consulter la carte originale (cliquer pour agrandir) :</p>
           <div class="original-menu-thumbs">
-            <button class="original-menu-btn" type="button" data-lightbox="/assets/img/menu/carte-page-1.webp" data-caption="Carte Little Italy — Entrées et Pâtes">
+            <button class="original-menu-btn" type="button" data-lightbox="/assets/img/menu/carte-page-1.webp" data-gallery="menu" data-caption="Carte Little Italy — Entrées et Pâtes">
               <img src="/assets/img/menu/carte-page-1.webp" alt="Carte du restaurant page 1 : Entrées et Pâtes" width="180" height="240" loading="lazy">
               Page 1 • Entrées &amp; Pâtes
             </button>
-            <button class="original-menu-btn" type="button" data-lightbox="/assets/img/menu/carte-page-2.webp" data-caption="Carte Little Italy — Risotti, Pizzas et Desserts">
+            <button class="original-menu-btn" type="button" data-lightbox="/assets/img/menu/carte-page-2.webp" data-gallery="menu" data-caption="Carte Little Italy — Risotti, Pizzas et Desserts">
               <img src="/assets/img/menu/carte-page-2.webp" alt="Carte du restaurant page 2 : Risotti, Pizzas et Desserts" width="180" height="240" loading="lazy">
               Page 2 • Pizzas &amp; Desserts
             </button>
-            <button class="original-menu-btn" type="button" data-lightbox="/assets/img/menu/carte-page-3.webp" data-caption="Carte Little Italy — Boissons et Vins">
+            <button class="original-menu-btn" type="button" data-lightbox="/assets/img/menu/carte-page-3.webp" data-gallery="menu" data-caption="Carte Little Italy — Boissons et Vins">
               <img src="/assets/img/menu/carte-page-3.webp" alt="Carte du restaurant page 3 : Boissons et Vins" width="180" height="240" loading="lazy">
               Page 3 • Boissons &amp; Vins
             </button>
@@ -468,81 +485,85 @@
     <section id="galerie" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Galerie</span>
-          <h2>Nos plats &amp; notre salle</h2>
-          <p>Un aperçu de nos spécialités préparées à la minute et de notre salle chaleureuse à Carpentras.</p>
+          <span class="section-eyebrow" data-i18n="galleryEyebrow">Galerie</span>
+          <h2 data-i18n="galleryTitle">Nos plats &amp; notre salle</h2>
+          <p data-i18n="galleryLead">Un aperçu de nos spécialités préparées à la minute et de notre salle chaleureuse à Carpentras.</p>
         </div>
 
-        <h3 class="gallery-subtitle">Nos plats</h3>
-        <div class="gallery-grid">
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-roquette.webp" data-caption="Pizza Roquette — jambon cru, roquette et copeaux de parmesan">
+        <h3 class="gallery-subtitle" data-i18n="galleryFeatured">Nos incontournables</h3>
+        <div class="gallery-grid gallery-grid-featured">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-roquette.webp" data-gallery="dishes" data-caption="Pizza Roquette — jambon cru, roquette et copeaux de parmesan">
             <img src="/assets/img/dishes/pizza-roquette.webp" alt="Pizza Roquette aux copeaux de parmesan" width="1280" height="720" loading="lazy">
             <div class="gallery-card-caption">Pizza Roquette</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-3-viandes.webp" data-caption="Pizza 3 Viandes — crème fraîche, jambon cru, jambon et chorizo">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-3-viandes.webp" data-gallery="dishes" data-caption="Pizza 3 Viandes — crème fraîche, jambon cru, jambon et chorizo">
             <img src="/assets/img/dishes/pizza-3-viandes.webp" alt="Pizza 3 Viandes" width="1280" height="720" loading="lazy">
             <div class="gallery-card-caption">Pizza 3 Viandes</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pates-matesina.jpg" data-caption="Pâtes à la matesina — magret fumé, ricotta et copeaux de parmesan">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pates-matesina.jpg" data-gallery="dishes" data-caption="Pâtes à la matesina — magret fumé, ricotta et copeaux de parmesan">
             <img src="/assets/img/dishes/pates-matesina.jpg" alt="Pâtes fraîches à la matesina" width="659" height="494" loading="lazy">
             <div class="gallery-card-caption">Pâtes à la matesina</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pates-truffe.jpg" data-caption="Pâtes à la truffe et copeaux de parmesan">
+        </div>
+
+        <h3 class="gallery-subtitle" data-i18n="galleryMoreDishes">Autres spécialités</h3>
+        <div class="gallery-grid gallery-grid-compact">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pates-truffe.jpg" data-gallery="dishes" data-caption="Pâtes à la truffe et copeaux de parmesan">
             <img src="/assets/img/dishes/pates-truffe.jpg" alt="Pâtes fraîches à la truffe" width="322" height="239" loading="lazy">
             <div class="gallery-card-caption">Pâtes à la truffe</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pates-montanara.jpg" data-caption="Pâtes montanara maison">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pates-montanara.jpg" data-gallery="dishes" data-caption="Pâtes montanara maison">
             <img src="/assets/img/dishes/pates-montanara.jpg" alt="Pâtes montanara" width="377" height="232" loading="lazy">
             <div class="gallery-card-caption">Pâtes montanara</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/risotto-magret.jpg" data-caption="Risotto au magret de canard fumé">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/risotto-magret.jpg" data-gallery="dishes" data-caption="Risotto au magret de canard fumé">
             <img src="/assets/img/dishes/risotto-magret.jpg" alt="Risotto au magret de canard fumé" width="252" height="222" loading="lazy">
             <div class="gallery-card-caption">Risotto au magret</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/bruschetta-truffe.jpg" data-caption="Bruschetta à la truffe et jambon cru">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/bruschetta-truffe.jpg" data-gallery="dishes" data-caption="Bruschetta à la truffe et jambon cru">
             <img src="/assets/img/dishes/bruschetta-truffe.jpg" alt="Bruschetta à la truffe" width="273" height="242" loading="lazy">
             <div class="gallery-card-caption">Bruschetta à la truffe</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-ricotta.jpg" data-caption="Pizza Ricotta — crème fraîche, ricotta, speck, champignons">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-ricotta.jpg" data-gallery="dishes" data-caption="Pizza Ricotta — crème fraîche, ricotta, speck, champignons">
             <img src="/assets/img/dishes/pizza-ricotta.jpg" alt="Pizza Ricotta" width="331" height="244" loading="lazy">
             <div class="gallery-card-caption">Pizza Ricotta</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-3-fromages.jpg" data-caption="Pizza Trois Fromages — mozzarella, ricotta et gorgonzola">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-3-fromages.jpg" data-gallery="dishes" data-caption="Pizza Trois Fromages — mozzarella, ricotta et gorgonzola">
             <img src="/assets/img/dishes/pizza-3-fromages.jpg" alt="Pizza Trois Fromages" width="377" height="233" loading="lazy">
             <div class="gallery-card-caption">Pizza Trois Fromages</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/tiramisu.webp" data-caption="Tiramisù maison au café et Amaretto">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/tiramisu.webp" data-gallery="dishes" data-caption="Tiramisù maison au café et Amaretto">
             <img src="/assets/img/dishes/tiramisu.webp" alt="Tiramisù fait maison" width="255" height="225" loading="lazy">
             <div class="gallery-card-caption">Tiramisù maison</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/panna-cotta.jpg" data-caption="Panna Cotta à l’ancienne aromatisée aux agrumes">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/panna-cotta.jpg" data-gallery="dishes" data-caption="Panna Cotta à l’ancienne aromatisée aux agrumes">
             <img src="/assets/img/dishes/panna-cotta.jpg" alt="Panna Cotta aux agrumes" width="254" height="223" loading="lazy">
             <div class="gallery-card-caption">Panna Cotta</div>
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/fondant-chocolat.jpg" data-caption="Fondant au chocolat à la noisette et glace vanille">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/fondant-chocolat.jpg" data-gallery="dishes" data-caption="Fondant au chocolat à la noisette et glace vanille">
             <img src="/assets/img/dishes/fondant-chocolat.jpg" alt="Fondant au chocolat à la noisette" width="321" height="236" loading="lazy">
             <div class="gallery-card-caption">Fondant au chocolat</div>
           </button>
         </div>
 
-        <h3 class="gallery-subtitle">Le restaurant</h3>
+        <h3 class="gallery-subtitle" data-i18n="galleryRoom">Le restaurant</h3>
         <div class="gallery-grid gallery-grid-large">
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-1.webp" data-caption="Salle du restaurant Little Italy Carpentras">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-1.webp" data-gallery="room" data-caption="Salle du restaurant Little Italy Carpentras">
             <img src="/assets/img/restaurant/salle-1.webp" alt="Intérieur chaleureux de la salle Little Italy Carpentras" width="1024" height="771" loading="lazy">
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-2.webp" data-caption="Espace salle et tables en bois">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-2.webp" data-gallery="room" data-caption="Espace salle et tables en bois">
             <img src="/assets/img/restaurant/salle-2.webp" alt="Tables dressées au restaurant Little Italy" width="1024" height="771" loading="lazy">
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-4.webp" data-caption="Ambiance conviviale à Carpentras">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-4.webp" data-gallery="room" data-caption="Ambiance conviviale à Carpentras">
             <img src="/assets/img/restaurant/salle-4.webp" alt="Vue intérieure du restaurant Little Italy" width="1024" height="771" loading="lazy">
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-3.webp" data-caption="Décoration italienne de la salle">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-3.webp" data-gallery="room" data-caption="Décoration italienne de la salle">
             <img src="/assets/img/restaurant/salle-3.webp" alt="Détail de la décoration du restaurant Little Italy" width="771" height="1024" loading="lazy">
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-5.webp" data-caption="Façade Little Italy — 58 Avenue Pétrarque">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-5.webp" data-gallery="room" data-caption="Façade Little Italy — 58 Avenue Pétrarque">
             <img src="/assets/img/restaurant/salle-5.webp" alt="Façade extérieure de Little Italy à Carpentras" width="1024" height="809" loading="lazy">
           </button>
-          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-6.webp" data-caption="Entrée du restaurant Little Italy">
+          <button class="gallery-card" type="button" data-lightbox="/assets/img/restaurant/salle-6.webp" data-gallery="room" data-caption="Entrée du restaurant Little Italy">
             <img src="/assets/img/restaurant/salle-6.webp" alt="Entrée du restaurant Little Italy Carpentras" width="768" height="1024" loading="lazy">
           </button>
         </div>
@@ -553,79 +574,108 @@
     <section id="horaires" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Infos pratiques</span>
-          <h2>Horaires d’ouverture &amp; Accès</h2>
-          <p>Retrouvez-nous au cœur de Carpentras, sur place ou à emporter.</p>
+          <span class="section-eyebrow" data-i18n="infoEyebrow">Infos pratiques</span>
+          <h2 data-i18n="infoTitle">Horaires d’ouverture &amp; Accès</h2>
+          <p data-i18n="infoLead">Retrouvez-nous au cœur de Carpentras, sur place ou à emporter.</p>
         </div>
 
         <div class="info-grid">
           <div class="info-card">
             <div>
               <div class="hours-header">
-                <h3>Horaires</h3>
+                <h3 data-i18n="hoursHeading">Horaires</h3>
                 <span class="status-pill status-pill-light is-closed" data-open-status>Horaires</span>
               </div>
               <ul class="hours-list">
-                <li data-day="1"><span>Lundi</span><span class="closed-day">Fermé</span></li>
-                <li data-day="2"><span>Mardi</span><span>12h00–14h00 • 18h30–22h00</span></li>
-                <li data-day="3"><span>Mercredi</span><span>12h00–14h00 • 18h30–22h00</span></li>
-                <li data-day="4"><span>Jeudi</span><span>12h00–14h00 • 18h30–22h00</span></li>
-                <li data-day="5"><span>Vendredi</span><span>12h00–14h00 • 18h30–22h00</span></li>
-                <li data-day="6"><span>Samedi</span><span>12h00–14h00 • 18h30–22h00</span></li>
-                <li data-day="0"><span>Dimanche</span><span>18h30–22h00</span></li>
+                <li data-day="1"><span data-i18n="dayMon">Lundi</span><span class="closed-day" data-i18n="closed">Fermé</span></li>
+                <li data-day="2"><span data-i18n="dayTue">Mardi</span><span>12h00–14h00 • 18h30–22h00</span></li>
+                <li data-day="3"><span data-i18n="dayWed">Mercredi</span><span>12h00–14h00 • 18h30–22h00</span></li>
+                <li data-day="4"><span data-i18n="dayThu">Jeudi</span><span>12h00–14h00 • 18h30–22h00</span></li>
+                <li data-day="5"><span data-i18n="dayFri">Vendredi</span><span>12h00–14h00 • 18h30–22h00</span></li>
+                <li data-day="6"><span data-i18n="daySat">Samedi</span><span>12h00–14h00 • 18h30–22h00</span></li>
+                <li data-day="0"><span data-i18n="daySun">Dimanche</span><span>18h30–22h00</span></li>
               </ul>
             </div>
 
             <div class="contact-details">
               <div class="contact-row">
-                <strong>Adresse :</strong>
+                <strong data-i18n="labelAddress">Adresse :</strong>
                 <span>58 Avenue Pétrarque, 84200 Carpentras</span>
+                <button id="copy-address-btn" class="copy-btn" type="button" data-copy="58 Avenue Pétrarque, 84200 Carpentras" data-i18n="copyAddress">Copier</button>
               </div>
               <div class="contact-row">
-                <strong>Téléphone :</strong>
+                <strong data-i18n="labelPhone">Téléphone :</strong>
                 <a href="tel:+33490281862">04 90 28 18 62</a>
               </div>
               <div class="contact-row">
-                <strong>Services :</strong>
-                <span>Sur place ou à emporter • Pas de livraison</span>
+                <strong data-i18n="labelServices">Services :</strong>
+                <span data-i18n="servicesVal">Sur place ou à emporter • Pas de livraison</span>
               </div>
               <div class="contact-actions">
-                <a class="btn btn-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer">Réserver en ligne</a>
-                <a class="btn btn-outline" href="tel:+33490281862">Appeler</a>
-                <a class="btn btn-outline" href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+                <a class="btn btn-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookOnline">Réserver en ligne</a>
+                <a class="btn btn-outline" href="tel:+33490281862" data-i18n="callBtn">Appeler</a>
+                <a class="btn btn-outline" href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" data-i18n="directionsBtn">Itinéraire</a>
               </div>
             </div>
           </div>
 
-          <div class="map-card">
-            <iframe
-              title="Localisation de Little Italy Carpentras — 58 Avenue Pétrarque"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=5.0394%2C44.0522%2C5.0474%2C44.0570&amp;layer=mapnik&amp;marker=44.05463%2C5.04345"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-            <div class="map-footer">
-              <span>58 Avenue Pétrarque, 84200 Carpentras</span>
-              <a href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">Ouvrir dans Google Maps →</a>
+          <div class="map-column">
+            <div class="map-card">
+              <iframe
+                title="Localisation de Little Italy Carpentras — 58 Avenue Pétrarque"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=5.0394%2C44.0522%2C5.0474%2C44.0570&amp;layer=mapnik&amp;marker=44.05463%2C5.04345"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+              <div class="map-footer">
+                <span>58 Avenue Pétrarque, 84200 Carpentras</span>
+                <a href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;" data-i18n="openMaps">Ouvrir dans Google Maps →</a>
+              </div>
+            </div>
+
+            <div class="storefront-hint">
+              <img src="/assets/img/restaurant/salle-5.webp" alt="Façade d'angle du restaurant Little Italy au 58 Avenue Pétrarque" width="104" height="76" loading="lazy">
+              <p>
+                <strong data-i18n="storefrontTitle">Repérer facilement l’entrée</strong>
+                <span data-i18n="storefrontDesc">Notre façade d’angle se situe au 58 Avenue Pétrarque, à deux pas du centre historique de Carpentras.</span>
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Reviews CTA -->
+    <!-- Reviews & Social Proof -->
     <section id="avis" class="section">
       <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 data-i18n="hl1Title">Pâtes fraîches &amp; desserts maison</h3>
+            <p data-i18n="hl1Desc">Plats cuisinés à la minute avec des produits frais italiens, des pâtes fraîches jusqu’au tiramisù.</p>
+          </div>
+          <div class="highlight-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 data-i18n="hl2Title">Accueil chaleureux</h3>
+            <p data-i18n="hl2Desc">Une salle conviviale et une équipe attentive pour un vrai moment à l’italienne depuis 2013.</p>
+          </div>
+          <div class="highlight-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 data-i18n="hl3Title">Généreux &amp; accessible</h3>
+            <p data-i18n="hl3Desc">Des pizzas Ø 31 cm dès 6,50 € et des spécialités à la truffe, sur place ou à emporter.</p>
+          </div>
+        </div>
+
         <div class="reviews-box">
           <div class="reviews-stars" aria-hidden="true">★★★★★</div>
-          <h2>Donnez votre avis sur Little Italy</h2>
-          <p>
+          <h2 data-i18n="reviewsTitle">Donnez votre avis sur Little Italy</h2>
+          <p data-i18n="reviewsText">
             Vos avis sont essentiels pour nous aider à répondre au mieux à vos attentes. Prenez quelques instants pour partager votre expérience sur votre plateforme préférée.
           </p>
           <div class="reviews-actions">
-            <a class="btn btn-primary" href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer">Avis Google</a>
-            <a class="btn btn-outline" href="https://www.tripadvisor.fr/Restaurant_Review-g187213-d6166969-Reviews-Little_Italy-Carpentras_Vaucluse_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener noreferrer">Avis TripAdvisor</a>
-            <a class="btn btn-outline" href="https://www.facebook.com/carpentraslittleitaly" target="_blank" rel="noopener noreferrer">Page Facebook</a>
+            <a class="btn btn-primary" href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" data-i18n="revGoogle">Avis Google</a>
+            <a class="btn btn-outline" href="https://www.tripadvisor.fr/Restaurant_Review-g187213-d6166969-Reviews-Little_Italy-Carpentras_Vaucluse_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener noreferrer" data-i18n="revTripAdvisor">Avis TripAdvisor</a>
+            <a class="btn btn-outline" href="https://www.facebook.com/carpentraslittleitaly" target="_blank" rel="noopener noreferrer" data-i18n="revFacebook">Page Facebook</a>
           </div>
         </div>
       </div>
@@ -641,7 +691,7 @@
             <img src="/assets/img/logo.png" alt="Logo Little Italy Carpentras" width="54" height="30" loading="lazy" style="border-radius:4px;">
             <strong>Little Italy Carpentras</strong>
           </div>
-          <p style="margin:0 0 10px;max-width:340px;">
+          <p style="margin:0 0 10px;max-width:340px;" data-i18n="footerTagline">
             Toute l’Italie en plus petit. Restaurant pizzeria italien à Carpentras depuis 2013.
           </p>
           <p style="margin:0;font-size:0.9rem;">
@@ -651,18 +701,18 @@
         </div>
 
         <div>
-          <h3>Navigation</h3>
+          <h3 data-i18n="footerNav">Navigation</h3>
           <ul class="footer-links">
-            <li><a href="#a-propos">À propos</a></li>
-            <li><a href="#carte">La Carte</a></li>
-            <li><a href="#galerie">Galerie</a></li>
-            <li><a href="#horaires">Horaires &amp; Accès</a></li>
-            <li><a href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer">Réserver en ligne</a></li>
+            <li><a href="#a-propos" data-i18n="navAbout">À propos</a></li>
+            <li><a href="#carte" data-i18n="navMenu">La Carte</a></li>
+            <li><a href="#galerie" data-i18n="navGallery">Galerie</a></li>
+            <li><a href="#horaires" data-i18n="navHours">Horaires &amp; Accès</a></li>
+            <li><a href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookOnline">Réserver en ligne</a></li>
           </ul>
         </div>
 
         <div>
-          <h3>Suivez-nous</h3>
+          <h3 data-i18n="footerFollow">Suivez-nous</h3>
           <ul class="footer-links">
             <li><a href="https://www.facebook.com/carpentraslittleitaly" target="_blank" rel="noopener noreferrer">Facebook</a></li>
             <li><a href="https://www.tripadvisor.fr/Restaurant_Review-g187213-d6166969-Reviews-Little_Italy-Carpentras_Vaucluse_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener noreferrer">TripAdvisor</a></li>
@@ -672,22 +722,34 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© Little Italy Carpentras — Tous droits réservés.</span>
-        <span>Sur place ou à emporter • Chèques &amp; titres-restaurant non acceptés</span>
+        <span data-i18n="footerRights">© Little Italy Carpentras — Tous droits réservés.</span>
+        <span data-i18n="footerPayment">Sur place ou à emporter • Chèques &amp; titres-restaurant non acceptés</span>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="mobile-bar" role="region" aria-label="Actions rapides">
+    <a href="tel:+33490281862" data-i18n="callBtn">Appeler</a>
+    <a class="mobile-bar-primary" href="https://little-italy-carpentras.eatbu.com/" target="_blank" rel="noopener noreferrer" data-i18n="bookShort">Réserver</a>
+    <a href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" data-i18n="directionsBtn">Itinéraire</a>
+  </div>
+
+  <!-- Lightbox Modal with Prev/Next Navigation -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Aperçu de l'image">
     <button class="lightbox-close" type="button" aria-label="Fermer l'aperçu">&times;</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Image précédente">&#8249;</button>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Image suivante">&#8250;</button>
     <div class="lightbox-inner">
       <img id="lightbox-img" alt="">
-      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div class="lightbox-meta">
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+      </div>
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=2" defer></script>
+  <script src="/assets/js/main.js?v=4" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "30e8cfd6b0c049ff968c8683a19893fc"}'></script>
 </body>
