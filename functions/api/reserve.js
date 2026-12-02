@@ -60,7 +60,17 @@ export async function onRequestPost(context) {
       }
 
       const verifyData = await verifyRes.json();
-      if (!verifyData.success) {
+      const expectedHostnames = new Set(
+        (env.TURNSTILE_HOSTNAMES || new URL(request.url).hostname)
+          .split(",")
+          .map((h) => h.trim())
+          .filter(Boolean)
+      );
+      if (
+        !verifyData.success ||
+        verifyData.action !== "reserve" ||
+        !expectedHostnames.has(verifyData.hostname)
+      ) {
         return jsonResponse(
           { ok: false, error: en ? "Anti-bot check failed. Please retry." : "Vérification anti-robot échouée. Veuillez réessayer." },
           403

@@ -782,6 +782,7 @@
       bookingFeedback.className = "booking-feedback";
 
       const fd = new FormData(bookingForm);
+      const turnstileToken = String(fd.get("cf-turnstile-response") || "").trim();
       const payload = {
         date: String(fd.get("date") || ""),
         time: String(fd.get("time") || ""),
@@ -791,6 +792,7 @@
         email: String(fd.get("email") || "").trim(),
         notes: String(fd.get("notes") || "").trim(),
         website: String(fd.get("website") || ""),
+        turnstileToken,
         lang: currentLang,
       };
 
@@ -798,6 +800,15 @@
         bookingFeedback.textContent = en
           ? "Please fill in all required fields."
           : "Veuillez remplir tous les champs obligatoires.";
+        bookingFeedback.classList.add("is-error");
+        bookingFeedback.hidden = false;
+        return;
+      }
+
+      if (bookingForm.querySelector(".cf-turnstile") && !turnstileToken) {
+        bookingFeedback.textContent = en
+          ? "Please complete the security check before sending."
+          : "Veuillez patienter ou valider la vérification de sécurité avant d'envoyer.";
         bookingFeedback.classList.add("is-error");
         bookingFeedback.hidden = false;
         return;
@@ -842,6 +853,9 @@
       } finally {
         bookingSubmit.disabled = false;
         bookingSubmit.textContent = origLabel;
+        if (window.turnstile && typeof window.turnstile.reset === "function") {
+          window.turnstile.reset();
+        }
       }
     });
   }

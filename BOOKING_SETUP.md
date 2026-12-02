@@ -15,6 +15,7 @@ In **Cloudflare Dashboard → Workers & Pages → `littleitalycarpentras` → Se
 | `RESTAURANT_EMAIL` | Text | Your verified destination email (e.g. `averzicco@hotmail.com`) |
 | `CF_ACCOUNT_ID` | Text | Your Cloudflare Account ID |
 | `CF_EMAIL_API_TOKEN` | Secret | Cloudflare API token with **Account → Email Sending: Write** permission |
+| `TURNSTILE_SECRET` | Secret | Your Cloudflare Turnstile Secret Key (verifies the `#reserver` widget server-side) |
 | `FROM_EMAIL` *(optional)* | Text | Defaults to `reservations@littleitalycarpentras.fr` |
 
 > **Important:** After saving variables in Cloudflare Pages, click **Deployments → `⋯` → Retry deployment** on the latest deployment so the Pages Function picks up the new variables.

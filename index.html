@@ -40,6 +40,7 @@
   <link rel="preload" as="image" href="/assets/img/dishes/pizza-roquette.webp" type="image/webp">
 
   <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <!-- Structured Data: Restaurant -->
   <script type="application/ld+json">
@@ -636,6 +637,8 @@
               <textarea id="booking-notes" name="notes" rows="2" maxlength="400" placeholder="Allergies, chaise haute, terrasse…"></textarea>
             </div>
 
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGdQf8VZSN5UNmTF" data-action="reserve" data-theme="light"></div>
+
             <div id="booking-feedback" class="booking-feedback" role="status" aria-live="polite" hidden></div>
 
             <div class="booking-submit-row">
@@ -836,7 +839,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=6" defer></script>
+  <script src="/assets/js/main.js?v=7" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "30e8cfd6b0c049ff968c8683a19893fc"}'></script>
 </body>
