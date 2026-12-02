@@ -17,13 +17,18 @@ In **Cloudflare Dashboard → Workers & Pages → `littleitalycarpentras` → Se
 
 ## Email Delivery (Choose One — Both Have Free Tiers)
 
-### Option A: Cloudflare Email Service Binding (Recommended — No API Key)
-1. Enable Email Sending for `littleitalycarpentras.fr` in Cloudflare Dashboard (or `npx wrangler email sending enable littleitalycarpentras.fr`).
-2. In your Pages project settings (or `wrangler.jsonc`), add a **Send Email** binding named `EMAIL`.
+> **Note:** Cloudflare Pages does not support `send_email` bindings in `wrangler.jsonc` (that binding is Workers-only). On Pages Functions, use either **Cloudflare Email Service REST API** or **Resend** below.
+
+### Option A: Cloudflare Email Service REST API
+1. Onboard `littleitalycarpentras.fr` under **Compute & AI → Email Service → Email Sending**.
+2. Create an API token with **Account → Email Sending: Write** permission.
+3. Add two secrets/variables in **Pages → Settings → Variables and Secrets**:
+   - `CF_ACCOUNT_ID` *(Text)* — your Cloudflare Account ID
+   - `CF_EMAIL_API_TOKEN` *(Secret)* — your Email Sending API token
 
 ### Option B: Resend API (Free tier: 3,000 emails/month)
 1. Verify `littleitalycarpentras.fr` in [Resend](https://resend.com) and create an API key.
-2. Add `RESEND_API_KEY` as a **Secret** in Cloudflare Pages Settings.
+2. Add `RESEND_API_KEY` as a **Secret** in **Pages → Settings → Variables and Secrets**.
 
 ## Optional: Cloudflare Turnstile Anti-Bot
 If you want Turnstile verification on top of the built-in honeypot:

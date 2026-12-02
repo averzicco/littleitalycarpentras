@@ -175,14 +175,16 @@ export async function verifyBookingToken(token, secret) {
 }
 
 /**
- * Send transactional email via Cloudflare Email Service binding (env.EMAIL)
- * or Resend REST API (env.RESEND_API_KEY).
+ * Send transactional email via:
+ * 1. Cloudflare Email Service binding (env.EMAIL — Workers / Workers Static Assets)
+ * 2. Cloudflare Email Service REST API (env.CF_ACCOUNT_ID + env.CF_EMAIL_API_TOKEN — Pages Functions)
+ * 3. Resend REST API (env.RESEND_API_KEY)
  */
 export async function sendEmail(env, { to, subject, html, text, replyTo }) {
   const fromEmail = env.FROM_EMAIL || "reservations@littleitalycarpentras.fr";
   const fromName = env.FROM_NAME || "Little Italy Carpentras";
 
-  // Preferred: Cloudflare Email Service binding (zero API keys)
+  // 1. Cloudflare Email Service binding
   if (env.EMAIL && typeof env.EMAIL.send === "function") {
     const msg = {
       to,
@@ -196,7 +198,38 @@ export async function sendEmail(env, { to, subject, html, text, replyTo }) {
     return;
   }
 
-  // Fallback: Resend API
+  // 2. Cloudflare Email Service REST API (works on Cloudflare Pages Functions)
+  if (env.CF_ACCOUNT_ID && env.CF_EMAIL_API_TOKEN) {
+    const body = {
+      to: Array.isArray(to) ? to : [to],
+      from: { address: fromEmail, name: fromName },
+      subject,
+      html,
+      text,
+    };
+    if (replyTo) body.reply_to = replyTo;
+
+    const res = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.CF_EMAIL_API_TOKEN}`,
+          "Content-Type": "application/json",
+        },
+        signal: AbortSignal.timeout(10_000),
+        body: JSON.stringify(body),
+      }
+    );
+
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => "");
+      throw new Error(`Cloudflare Email API error ${res.status}: ${errBody.slice(0, 200)}`);
+    }
+    return;
+  }
+
+  // 3. Resend API
   if (env.RESEND_API_KEY) {
     const body = {
       from: `${fromName} <${fromEmail}>`,
@@ -224,5 +257,5 @@ export async function sendEmail(env, { to, subject, html, text, replyTo }) {
     return;
   }
 
-  throw new Error("No email transport configured (set Cloudflare EMAIL binding or RESEND_API_KEY).");
+  throw new Error("No email transport configured (set CF_ACCOUNT_ID + CF_EMAIL_API_TOKEN, RESEND_API_KEY, or EMAIL binding).");
 }
