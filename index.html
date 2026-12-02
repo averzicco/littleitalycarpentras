@@ -26,10 +26,12 @@
   <meta name="twitter:description" content="Cuisine italienne authentique préparée à la minute à Carpentras depuis 2013. Sur place ou à emporter.">
   <meta name="twitter:image" content="https://littleitalycarpentras.fr/assets/img/dishes/pizza-roquette.webp">
 
-  <!-- Favicon & Theme -->
+  <!-- Favicon, Manifest & AI Summary -->
   <meta name="theme-color" content="#1d1815">
   <link rel="icon" href="/assets/img/logo.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/logo.png?v=2">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Little Italy Carpentras — Summary for AI">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,7 +65,64 @@
     "currenciesAccepted": "EUR",
     "paymentAccepted": "Espèces, Carte Bancaire, Visa, Mastercard",
     "acceptsReservations": "https://littleitalycarpentras.fr/#reserver",
-    "hasMenu": "https://littleitalycarpentras.fr/#carte",
+    "award": "Restaurant Guru 2026 — Meilleur Restaurant Italien dans Carpentras",
+    "hasMenu": {
+      "@type": "Menu",
+      "name": "La Carte — Little Italy Carpentras",
+      "url": "https://littleitalycarpentras.fr/#carte",
+      "hasMenuSection": [
+        {
+          "@type": "MenuSection",
+          "name": "Entrées & Bruschettas",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Bruschetta tomates, mozzarella", "offers": { "@type": "Offer", "price": "8.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Bruschetta au magret", "offers": { "@type": "Offer", "price": "12.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Bruschetta à la truffe et jambon cru", "offers": { "@type": "Offer", "price": "12.90", "priceCurrency": "EUR" } }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Pâtes Fraîches Maison",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Pâtes primavera", "offers": { "@type": "Offer", "price": "12.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pâtes à la matesina", "offers": { "@type": "Offer", "price": "15.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pâtes à la truffe", "offers": { "@type": "Offer", "price": "16.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pâtes tartufata", "offers": { "@type": "Offer", "price": "17.50", "priceCurrency": "EUR" } }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Risotti",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Risotto aux légumes", "offers": { "@type": "Offer", "price": "13.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Risotto magret de canard fumé et champignons", "offers": { "@type": "Offer", "price": "14.00", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Risotto à la truffe", "offers": { "@type": "Offer", "price": "16.00", "priceCurrency": "EUR" } }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Pizzas de Ø 31 cm",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Pizza Margherita", "offers": { "@type": "Offer", "price": "6.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pizza Végétarienne", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pizza Roquette", "offers": { "@type": "Offer", "price": "11.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pizza 3 Viandes", "offers": { "@type": "Offer", "price": "11.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pizza à la truffe", "offers": { "@type": "Offer", "price": "12.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pizza Saporita", "offers": { "@type": "Offer", "price": "14.50", "priceCurrency": "EUR" } }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Desserts faits maison",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Panna Cotta à l’ancienne", "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Bunet", "offers": { "@type": "Offer", "price": "6.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Tiramisù", "offers": { "@type": "Offer", "price": "7.00", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Fondant au chocolat à la noisette", "offers": { "@type": "Offer", "price": "7.50", "priceCurrency": "EUR" } }
+          ]
+        }
+      ]
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "58 Avenue Pétrarque",
