@@ -29,7 +29,7 @@
         weekday: "short",
         hour: "2-digit",
         minute: "2-digit",
-        hour12: false,
+        hourCycle: "h23",
       }).formatToParts(now);
 
       const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
@@ -126,6 +126,9 @@
     const q = normalizeText(query.trim());
     if (!q) {
       panels.forEach((panel) => {
+        panel.querySelectorAll(".menu-group").forEach((g) => {
+          g.style.display = "";
+        });
         panel.querySelectorAll(".menu-item, .wine-table tbody tr").forEach((row) => {
           row.style.display = "";
         });
@@ -138,11 +141,25 @@
     let totalMatches = 0;
     panels.forEach((panel) => {
       let panelMatches = 0;
-      panel.querySelectorAll(".menu-item, .wine-table tbody tr").forEach((row) => {
-        const match = normalizeText(row.textContent).includes(q);
-        row.style.display = match ? "" : "none";
-        if (match) panelMatches++;
-      });
+      const groups = panel.querySelectorAll(".menu-group");
+      if (groups.length > 0) {
+        groups.forEach((group) => {
+          let groupMatches = 0;
+          group.querySelectorAll(".menu-item, .wine-table tbody tr").forEach((row) => {
+            const match = normalizeText(row.textContent).includes(q);
+            row.style.display = match ? "" : "none";
+            if (match) groupMatches++;
+          });
+          group.style.display = groupMatches > 0 ? "" : "none";
+          panelMatches += groupMatches;
+        });
+      } else {
+        panel.querySelectorAll(".menu-item, .wine-table tbody tr").forEach((row) => {
+          const match = normalizeText(row.textContent).includes(q);
+          row.style.display = match ? "" : "none";
+          if (match) panelMatches++;
+        });
+      }
       panel.classList.toggle("is-active", panelMatches > 0);
       totalMatches += panelMatches;
     });

@@ -10,7 +10,7 @@
 
   <!-- Open Graph / Social -->
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:type" content="restaurant.restaurant">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Little Italy Carpentras — Restaurant Pizzeria Italien">
   <meta property="og:description" content="Toute l'Italie en plus petit. Pizzas, pâtes fraîches maison, risotti et desserts italiens préparés à la minute à Carpentras. Sur place ou à emporter.">
   <meta property="og:url" content="https://littleitalycarpentras.fr/">
@@ -73,8 +73,8 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 44.0558,
-      "longitude": 5.0488
+      "latitude": 44.0546303,
+      "longitude": 5.0434492
     },
     "openingHoursSpecification": [
       {
@@ -228,12 +228,12 @@
 
         <div class="menu-controls">
           <div class="menu-tabs" role="tablist" aria-label="Catégories de la carte">
-            <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-entrees" data-tab="entrees">Entrées &amp; Bruschettas</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pates" data-tab="pates">Pâtes Fraîches</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-risotti" data-tab="risotti">Risotti</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pizzas" data-tab="pizzas">Pizzas Ø 31 cm</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-desserts" data-tab="desserts">Desserts &amp; Glaces</button>
-            <button class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-boissons" data-tab="boissons">Boissons &amp; Vins</button>
+            <button id="tab-entrees" class="menu-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-entrees" data-tab="entrees">Entrées &amp; Bruschettas</button>
+            <button id="tab-pates" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pates" data-tab="pates">Pâtes Fraîches</button>
+            <button id="tab-risotti" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-risotti" data-tab="risotti">Risotti</button>
+            <button id="tab-pizzas" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pizzas" data-tab="pizzas">Pizzas Ø 31 cm</button>
+            <button id="tab-desserts" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-desserts" data-tab="desserts">Desserts &amp; Glaces</button>
+            <button id="tab-boissons" class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-boissons" data-tab="boissons">Boissons &amp; Vins</button>
           </div>
 
           <div class="menu-toolbar">
@@ -248,7 +248,7 @@
         <p id="menu-empty" class="menu-empty">Aucun plat ne correspond à votre recherche.</p>
 
         <!-- Panel: Entrées -->
-        <div id="panel-entrees" class="menu-panel is-active" role="tabpanel">
+        <div id="panel-entrees" class="menu-panel is-active" role="tabpanel" aria-labelledby="tab-entrees">
           <h3 class="menu-category-title">Entrées &amp; Bruschettas</h3>
           <p class="menu-category-note">Pain grillé généreusement garni, gratiné au four et accompagné de roquette fraîche.</p>
           <div class="menu-grid">
@@ -266,7 +266,7 @@
         </div>
 
         <!-- Panel: Pâtes -->
-        <div id="panel-pates" class="menu-panel" role="tabpanel">
+        <div id="panel-pates" class="menu-panel" role="tabpanel" aria-labelledby="tab-pates">
           <h3 class="menu-category-title">Pâtes Fraîches Maison</h3>
           <p class="menu-category-note">Toutes nos pâtes sont fraîches, faites maison et cuisinées à la minute.</p>
           <div class="menu-grid">
@@ -286,7 +286,7 @@
         </div>
 
         <!-- Panel: Risotti -->
-        <div id="panel-risotti" class="menu-panel" role="tabpanel">
+        <div id="panel-risotti" class="menu-panel" role="tabpanel" aria-labelledby="tab-risotti">
           <h3 class="menu-category-title">Risotti</h3>
           <p class="menu-category-note">Risotti crémeux préparés à la minute selon la tradition italienne.</p>
           <div class="menu-grid">
@@ -300,7 +300,7 @@
         </div>
 
         <!-- Panel: Pizzas -->
-        <div id="panel-pizzas" class="menu-panel" role="tabpanel">
+        <div id="panel-pizzas" class="menu-panel" role="tabpanel" aria-labelledby="tab-pizzas">
           <h3 class="menu-category-title">Pizzas de Ø 31 cm</h3>
           <p class="menu-category-note">Sur demande, la base de la pizza choisie (crème fraîche ou sauce tomate) peut être modifiée sans supplément.</p>
           <div class="menu-grid">
@@ -329,101 +329,113 @@
         </div>
 
         <!-- Panel: Desserts -->
-        <div id="panel-desserts" class="menu-panel" role="tabpanel">
+        <div id="panel-desserts" class="menu-panel" role="tabpanel" aria-labelledby="tab-desserts">
           <h3 class="menu-category-title">Desserts faits maison</h3>
-          <div class="menu-grid">
-            <div class="menu-item"><div><p class="menu-item-name">Panna Cotta à l’ancienne</p><p class="menu-item-desc">Aromatisée aux agrumes.</p></div><span class="menu-item-price">6,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Bunet</p><p class="menu-item-desc">Flan italien fait maison avec amaretti, amandes, raisins secs et rhum.</p></div><span class="menu-item-price">6,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Tiramisù</p><p class="menu-item-desc">Aromatisé au café et Amaretto.</p></div><span class="menu-item-price">7,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Fondant au chocolat à la noisette</p><p class="menu-item-desc">Servi avec sa boule de glace vanille.</p></div><span class="menu-item-price">7,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Assiette de fromages italiens</p></div><span class="menu-item-price">7,50 €</span></div>
+          <div class="menu-group">
+            <div class="menu-grid">
+              <div class="menu-item"><div><p class="menu-item-name">Panna Cotta à l’ancienne</p><p class="menu-item-desc">Aromatisée aux agrumes.</p></div><span class="menu-item-price">6,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Bunet</p><p class="menu-item-desc">Flan italien fait maison avec amaretti, amandes, raisins secs et rhum.</p></div><span class="menu-item-price">6,50 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Tiramisù</p><p class="menu-item-desc">Aromatisé au café et Amaretto.</p></div><span class="menu-item-price">7,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Fondant au chocolat à la noisette</p><p class="menu-item-desc">Servi avec sa boule de glace vanille.</p></div><span class="menu-item-price">7,50 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Assiette de fromages italiens</p></div><span class="menu-item-price">7,50 €</span></div>
+            </div>
           </div>
 
-          <h4 class="menu-subhead">Glaces</h4>
-          <p class="menu-category-note">Parfums disponibles : vanille, fraise, chocolat, café, citron.</p>
-          <div class="menu-grid">
-            <div class="menu-item"><div><p class="menu-item-name">Coupe de glace 2 boules</p></div><span class="menu-item-price">4,20 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Coupe de glace 3 boules</p></div><span class="menu-item-price">5,20 €</span></div>
+          <div class="menu-group">
+            <h4 class="menu-subhead">Glaces</h4>
+            <p class="menu-category-note">Parfums disponibles : vanille, fraise, chocolat, café, citron.</p>
+            <div class="menu-grid">
+              <div class="menu-item"><div><p class="menu-item-name">Coupe de glace 2 boules</p></div><span class="menu-item-price">4,20 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Coupe de glace 3 boules</p></div><span class="menu-item-price">5,20 €</span></div>
+            </div>
           </div>
         </div>
 
         <!-- Panel: Boissons & Vins -->
-        <div id="panel-boissons" class="menu-panel" role="tabpanel">
+        <div id="panel-boissons" class="menu-panel" role="tabpanel" aria-labelledby="tab-boissons">
           <h3 class="menu-category-title">Boissons &amp; Vins Italiens</h3>
 
-          <h4 class="menu-subhead">Boissons fraîches &amp; Bières</h4>
-          <div class="menu-grid">
-            <div class="menu-item"><div><p class="menu-item-name">Evian 50 cl</p></div><span class="menu-item-price">2,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Sanpellegrino 50 cl</p></div><span class="menu-item-price">2,80 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Sanpellegrino 100 cl</p></div><span class="menu-item-price">4,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Sirop de fruits 20 cl</p><p class="menu-item-desc">Fraise, Pêche, Grenadine.</p></div><span class="menu-item-price">2,80 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Jus de fruits (Multi-fruits) 20 cl</p></div><span class="menu-item-price">3,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Ice Tea 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Coca-Cola / Coca-Cola Zéro 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Fanta 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Bière italienne 33 cl</p><p class="menu-item-desc">Peroni ou Moretti selon disponibilité.</p></div><span class="menu-item-price">4,00 €</span></div>
+          <div class="menu-group">
+            <h4 class="menu-subhead">Boissons fraîches &amp; Bières</h4>
+            <div class="menu-grid">
+              <div class="menu-item"><div><p class="menu-item-name">Evian 50 cl</p></div><span class="menu-item-price">2,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Sanpellegrino 50 cl</p></div><span class="menu-item-price">2,80 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Sanpellegrino 100 cl</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Sirop de fruits 20 cl</p><p class="menu-item-desc">Fraise, Pêche, Grenadine.</p></div><span class="menu-item-price">2,80 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Jus de fruits (Multi-fruits) 20 cl</p></div><span class="menu-item-price">3,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Ice Tea 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Coca-Cola / Coca-Cola Zéro 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Fanta 33 cl</p></div><span class="menu-item-price">3,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Bière italienne 33 cl</p><p class="menu-item-desc">Peroni ou Moretti selon disponibilité.</p></div><span class="menu-item-price">4,00 €</span></div>
+            </div>
           </div>
 
-          <h4 class="menu-subhead">Boissons chaudes</h4>
-          <div class="menu-grid">
-            <div class="menu-item"><div><p class="menu-item-name">Café 6 cl</p><p class="menu-item-desc">Le café décaféiné n’est pas disponible.</p></div><span class="menu-item-price">1,70 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Thé 20 cl</p></div><span class="menu-item-price">2,20 €</span></div>
+          <div class="menu-group">
+            <h4 class="menu-subhead">Boissons chaudes</h4>
+            <div class="menu-grid">
+              <div class="menu-item"><div><p class="menu-item-name">Café 6 cl</p><p class="menu-item-desc">Le café décaféiné n’est pas disponible.</p></div><span class="menu-item-price">1,70 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Thé 20 cl</p></div><span class="menu-item-price">2,20 €</span></div>
+            </div>
           </div>
 
-          <h4 class="menu-subhead">Apéritifs &amp; Digestifs</h4>
-          <div class="menu-grid">
-            <div class="menu-item"><div><p class="menu-item-name">Bellini 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de pêche.</p></div><span class="menu-item-price">4,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Rossini 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de fraise.</p></div><span class="menu-item-price">4,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Tintoretto 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de grenadine.</p></div><span class="menu-item-price">4,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Martini Blanc 12,5 cl</p></div><span class="menu-item-price">4,20 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Spritz 12,5 cl</p><p class="menu-item-desc">Aperol Spritz et Prosecco.</p></div><span class="menu-item-price">5,00 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Limoncello 10 cl</p></div><span class="menu-item-price">4,50 €</span></div>
-            <div class="menu-item"><div><p class="menu-item-name">Grappa 10 cl</p><p class="menu-item-desc">Eau-de-vie italienne.</p></div><span class="menu-item-price">5,50 €</span></div>
+          <div class="menu-group">
+            <h4 class="menu-subhead">Apéritifs &amp; Digestifs</h4>
+            <div class="menu-grid">
+              <div class="menu-item"><div><p class="menu-item-name">Bellini 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de pêche.</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Rossini 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de fraise.</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Tintoretto 12,5 cl</p><p class="menu-item-desc">Vin pétillant Lambrusco et sirop de grenadine.</p></div><span class="menu-item-price">4,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Martini Blanc 12,5 cl</p></div><span class="menu-item-price">4,20 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Spritz 12,5 cl</p><p class="menu-item-desc">Aperol Spritz et Prosecco.</p></div><span class="menu-item-price">5,00 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Limoncello 10 cl</p></div><span class="menu-item-price">4,50 €</span></div>
+              <div class="menu-item"><div><p class="menu-item-name">Grappa 10 cl</p><p class="menu-item-desc">Eau-de-vie italienne.</p></div><span class="menu-item-price">5,50 €</span></div>
+            </div>
           </div>
 
-          <h4 class="menu-subhead">Vins Italiens</h4>
-          <div class="wine-table-wrap">
-            <table class="wine-table">
-              <thead>
-                <tr>
-                  <th>Vin</th>
-                  <th>Bouteille 75 cl</th>
-                  <th>Pichet 50 cl</th>
-                  <th>Pichet 25 cl</th>
-                  <th>Verre 12,5 cl</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Rouge</strong> — Chianti D.O.C.G. « Torre degli Eremi » 2022</td>
-                  <td class="price-col">14,00 €</td><td>—</td><td>—</td><td>—</td>
-                </tr>
-                <tr>
-                  <td><strong>Rouge</strong> — Montepulciano d’Abruzzo D.O.C. « Torre degli Eremi » 2021</td>
-                  <td class="price-col">17,00 €</td><td>—</td><td>—</td><td>—</td>
-                </tr>
-                <tr>
-                  <td><strong>Rouge</strong> — Vin rouge italien « Vallefiore »</td>
-                  <td>—</td><td class="price-col">10,00 €</td><td class="price-col">7,50 €</td><td class="price-col">4,00 €</td>
-                </tr>
-                <tr>
-                  <td><strong>Blanc</strong> — Pinot Grigio delle Venezie I.G.T. « Le Colline dei Filari » 2023</td>
-                  <td class="price-col">13,50 €</td><td>—</td><td>—</td><td>—</td>
-                </tr>
-                <tr>
-                  <td><strong>Blanc</strong> — Vin blanc italien « Vallefiore »</td>
-                  <td>—</td><td class="price-col">8,50 €</td><td class="price-col">6,80 €</td><td class="price-col">3,80 €</td>
-                </tr>
-                <tr>
-                  <td><strong>Rosé</strong> — Rosato delle Venezie I.G.T. « Le Colline dei Filari » 2023</td>
-                  <td class="price-col">14,00 €</td><td class="price-col">9,50 €</td><td class="price-col">7,50 €</td><td class="price-col">4,00 €</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="menu-group">
+            <h4 class="menu-subhead">Vins Italiens</h4>
+            <div class="wine-table-wrap">
+              <table class="wine-table">
+                <thead>
+                  <tr>
+                    <th>Vin</th>
+                    <th>Bouteille 75 cl</th>
+                    <th>Pichet 50 cl</th>
+                    <th>Pichet 25 cl</th>
+                    <th>Verre 12,5 cl</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Rouge</strong> — Chianti D.O.C.G. « Torre degli Eremi » 2022</td>
+                    <td class="price-col">14,00 €</td><td>—</td><td>—</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rouge</strong> — Montepulciano d’Abruzzo D.O.C. « Torre degli Eremi » 2021</td>
+                    <td class="price-col">17,00 €</td><td>—</td><td>—</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rouge</strong> — Vin rouge italien « Vallefiore »</td>
+                    <td>—</td><td class="price-col">10,00 €</td><td class="price-col">7,50 €</td><td class="price-col">4,00 €</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Blanc</strong> — Pinot Grigio delle Venezie I.G.T. « Le Colline dei Filari » 2023</td>
+                    <td class="price-col">13,50 €</td><td>—</td><td>—</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Blanc</strong> — Vin blanc italien « Vallefiore »</td>
+                    <td>—</td><td class="price-col">8,50 €</td><td class="price-col">6,80 €</td><td class="price-col">3,80 €</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rosé</strong> — Rosato delle Venezie I.G.T. « Le Colline dei Filari » 2023</td>
+                    <td class="price-col">14,00 €</td><td class="price-col">9,50 €</td><td class="price-col">7,50 €</td><td class="price-col">4,00 €</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-light-muted);margin-top:14px;">
+              L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
+            </p>
           </div>
-          <p style="font-size:0.82rem;color:var(--text-light-muted);margin-top:14px;">
-            L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
-          </p>
         </div>
 
         <div class="menu-footnotes">
@@ -464,11 +476,11 @@
         <h3 class="gallery-subtitle">Nos plats</h3>
         <div class="gallery-grid">
           <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-roquette.webp" data-caption="Pizza Roquette — jambon cru, roquette et copeaux de parmesan">
-            <img src="/assets/img/dishes/pizza-roquette.webp" alt="Pizza Roquette aux copeaux de parmesan" width="640" height="480" loading="lazy">
+            <img src="/assets/img/dishes/pizza-roquette.webp" alt="Pizza Roquette aux copeaux de parmesan" width="1280" height="720" loading="lazy">
             <div class="gallery-card-caption">Pizza Roquette</div>
           </button>
           <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pizza-3-viandes.webp" data-caption="Pizza 3 Viandes — crème fraîche, jambon cru, jambon et chorizo">
-            <img src="/assets/img/dishes/pizza-3-viandes.webp" alt="Pizza 3 Viandes" width="640" height="480" loading="lazy">
+            <img src="/assets/img/dishes/pizza-3-viandes.webp" alt="Pizza 3 Viandes" width="1280" height="720" loading="lazy">
             <div class="gallery-card-caption">Pizza 3 Viandes</div>
           </button>
           <button class="gallery-card" type="button" data-lightbox="/assets/img/dishes/pates-matesina.jpg" data-caption="Pâtes à la matesina — magret fumé, ricotta et copeaux de parmesan">
@@ -588,7 +600,7 @@
           <div class="map-card">
             <iframe
               title="Localisation de Little Italy Carpentras — 58 Avenue Pétrarque"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=5.0438%2C44.0528%2C5.0538%2C44.0588&amp;layer=mapnik&amp;marker=44.0558%2C5.0488"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=5.0394%2C44.0522%2C5.0474%2C44.0570&amp;layer=mapnik&amp;marker=44.05463%2C5.04345"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade">
             </iframe>
@@ -670,7 +682,7 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Aperçu de l'image">
     <button class="lightbox-close" type="button" aria-label="Fermer l'aperçu">&times;</button>
     <div class="lightbox-inner">
-      <img id="lightbox-img" src="" alt="">
+      <img id="lightbox-img" alt="">
       <div id="lightbox-caption" class="lightbox-caption"></div>
     </div>
   </div>
