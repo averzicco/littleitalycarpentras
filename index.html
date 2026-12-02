@@ -39,7 +39,7 @@
   <!-- Preload Hero Image -->
   <link rel="preload" as="image" href="/assets/img/dishes/pizza-roquette.webp" type="image/webp">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
 
   <!-- Structured Data: Restaurant -->
   <script type="application/ld+json">
@@ -112,7 +112,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#accueil" aria-label="Little Italy Carpentras — Accueil">
-        <img class="brand-logo" src="/assets/img/logo.png" alt="Logo Little Italy Carpentras" width="60" height="33">
+        <img class="brand-logo" src="/assets/img/logo.webp" alt="Logo Little Italy Carpentras" width="52" height="52">
         <span class="brand-text">
           <span class="brand-name">Little Italy</span>
           <span class="brand-sub" data-i18n="brandSub">Carpentras • Depuis 2013</span>
@@ -745,16 +745,24 @@
           </div>
         </div>
 
-        <div class="reviews-box">
-          <div class="reviews-stars" aria-hidden="true">★★★★★</div>
-          <h2 data-i18n="reviewsTitle">Donnez votre avis sur Little Italy</h2>
-          <p data-i18n="reviewsText">
-            Vos avis sont essentiels pour nous aider à répondre au mieux à vos attentes. Prenez quelques instants pour partager votre expérience sur votre plateforme préférée.
-          </p>
-          <div class="reviews-actions">
-            <a class="btn btn-primary" href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" data-i18n="revGoogle">Avis Google</a>
-            <a class="btn btn-outline" href="https://www.tripadvisor.fr/Restaurant_Review-g187213-d6166969-Reviews-Little_Italy-Carpentras_Vaucluse_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener noreferrer" data-i18n="revTripAdvisor">Avis TripAdvisor</a>
-            <a class="btn btn-outline" href="https://www.facebook.com/carpentraslittleitaly" target="_blank" rel="noopener noreferrer" data-i18n="revFacebook">Page Facebook</a>
+        <div class="reviews-box reviews-showcase">
+          <button class="award-frame" type="button" data-lightbox="/assets/img/restaurant-guru-2026.webp" data-caption="Certificat Restaurant Guru 2026 — Meilleur Restaurant Italien à Carpentras">
+            <img src="/assets/img/restaurant-guru-2026.webp" alt="Certificat Restaurant Guru 2026 : Little Italy, Meilleur Restaurant Italien à Carpentras" width="220" height="311" loading="lazy">
+            <span class="award-zoom-hint" data-i18n="awardZoom">Agrandir le certificat</span>
+          </button>
+
+          <div class="reviews-body">
+            <span class="award-pill" data-i18n="awardPill">Restaurant Guru 2026 • Meilleur Restaurant Italien à Carpentras</span>
+            <div class="reviews-stars" aria-hidden="true">★★★★★</div>
+            <h2 data-i18n="reviewsTitle">Donnez votre avis sur Little Italy</h2>
+            <p data-i18n="reviewsText">
+              Vos avis sont essentiels pour nous aider à répondre au mieux à vos attentes. Prenez quelques instants pour partager votre expérience sur votre plateforme préférée.
+            </p>
+            <div class="reviews-actions">
+              <a class="btn btn-primary" href="https://maps.app.goo.gl/qMGYTDSgnfi9ZuS26" target="_blank" rel="noopener noreferrer" data-i18n="revGoogle">Avis Google</a>
+              <a class="btn btn-outline" href="https://www.tripadvisor.fr/Restaurant_Review-g187213-d6166969-Reviews-Little_Italy-Carpentras_Vaucluse_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener noreferrer" data-i18n="revTripAdvisor">Avis TripAdvisor</a>
+              <a class="btn btn-outline" href="https://www.facebook.com/carpentraslittleitaly" target="_blank" rel="noopener noreferrer" data-i18n="revFacebook">Page Facebook</a>
+            </div>
           </div>
         </div>
       </div>
@@ -767,7 +775,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="/assets/img/logo.png" alt="Logo Little Italy Carpentras" width="54" height="30" loading="lazy" style="border-radius:4px;">
+            <img src="/assets/img/logo.webp" alt="Logo Little Italy Carpentras" width="56" height="56" loading="lazy" style="border-radius:50%;">
             <strong>Little Italy Carpentras</strong>
           </div>
           <p style="margin:0 0 10px;max-width:340px;" data-i18n="footerTagline">
@@ -828,7 +836,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=5" defer></script>
+  <script src="/assets/js/main.js?v=6" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "30e8cfd6b0c049ff968c8683a19893fc"}'></script>
 </body>

@@ -114,6 +114,8 @@
       revGoogle: "Google Reviews",
       revTripAdvisor: "TripAdvisor",
       revFacebook: "Facebook Page",
+      awardPill: "Restaurant Guru 2026 • Best Italian Restaurant in Carpentras",
+      awardZoom: "Enlarge certificate",
       footerTagline: "All of Italy in a cozy spot. Italian restaurant & pizzeria in Carpentras since 2013.",
       footerNav: "Navigation",
       footerFollow: "Follow us",

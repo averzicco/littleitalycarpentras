@@ -160,9 +160,11 @@ button {
 }
 
 .brand-logo {
-  width: 60px;
-  height: auto;
-  border-radius: 6px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(30, 25, 22, 0.12);
 }
 
 .brand-text {
@@ -1322,9 +1324,69 @@ button {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 40px 32px;
+  padding: 40px 36px;
   text-align: center;
   box-shadow: var(--shadow-md);
+}
+
+.reviews-showcase {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 36px;
+  align-items: center;
+  text-align: left;
+}
+
+.award-frame {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.award-frame:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.award-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.award-zoom-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.award-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.reviews-showcase .reviews-box p,
+.reviews-showcase .reviews-body p {
+  margin: 0 0 24px;
+}
+
+.reviews-showcase .reviews-actions {
+  justify-content: flex-start;
 }
 
 .reviews-stars {
@@ -1524,8 +1586,22 @@ button {
   .menu-grid,
   .footer-grid,
   .highlights-grid,
-  .booking-grid {
+  .booking-grid,
+  .reviews-showcase {
     grid-template-columns: 1fr;
+  }
+
+  .reviews-showcase {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .reviews-showcase .award-frame {
+    max-width: 220px;
+  }
+
+  .reviews-showcase .reviews-actions {
+    justify-content: center;
   }
 
   .gallery-grid-featured,
