@@ -23,3 +23,7 @@ Static website for **Little Italy**, Italian restaurant & pizzeria at 58 Avenue 
 python3 -m http.server 8080
 ```
 Then open `http://localhost:8080`.
+
+## Holiday / Special Announcement Banner
+Edit `assets/announcement.json` and set `"enabled": true` with your French (`text_fr`) and English (`text_en`) message to display a top banner across the site. Set `"enabled": false` to hide it.
+
