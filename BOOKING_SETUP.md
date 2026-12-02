@@ -1,36 +1,20 @@
-# Native Online Reservation Setup (Option 1A)
+# Native Online Reservation Setup (Cloudflare Free Plan)
 
-This branch replaces Eatbu with a **0 €/month** native booking system powered by **Cloudflare Pages Functions**:
+This branch replaces Eatbu with a **0 €/month** native booking form powered by **Cloudflare Pages Functions** + **Cloudflare Email Service REST API**.
 
-- `POST /api/reserve` — Validates schedule (closed Mondays, Sunday dinner only), sends the restaurant an email with **1-click Confirmer / Refuser** buttons, and emails a receipt to the guest.
-- `GET/POST /api/respond` — Verifies the HMAC-SHA256 signed token and sends an automatic confirmation or polite decline email to the guest (in FR or EN).
+## How It Works
+1. A guest submits `#reserver` on `littleitalycarpentras.fr`.
+2. `POST /api/reserve` validates the schedule (closed Mondays, Sunday dinner only) and sends an email to your verified address (`RESTAURANT_EMAIL`) with `Reply-To` set to the guest and pre-filled **Confirmer par e-mail** / **Refuser (Complet)** quick-reply buttons (in FR or EN).
+3. You simply tap **Confirmer** (or **Refuser**) in your inbox and hit Send!
 
-## Required Cloudflare Pages Environment Variables
-In **Cloudflare Dashboard → Workers & Pages → `littleitalycarpentras` → Settings → Variables and Secrets** (add for both **Production** and **Preview** if testing on the preview branch):
+## Required Cloudflare Pages Variables (3 values)
+In **Cloudflare Dashboard → Workers & Pages → `littleitalycarpentras` → Settings → Variables and Secrets** (set for **Preview** to test, and **Production** before merging):
 
-| Variable | Type | Example / Description |
+| Variable | Type | Value |
 | :--- | :--- | :--- |
-| `RESTAURANT_EMAIL` | Text | Your restaurant inbox that receives booking requests |
-| `FROM_EMAIL` | Text | `reservations@littleitalycarpentras.fr` |
-| `BOOKING_SECRET` | Secret | Random 32+ char string (e.g. `openssl rand -hex 32`) used to sign Confirm/Decline links |
-| `SITE_URL` | Text *(optional)* | `https://littleitalycarpentras.fr` (defaults to current request origin) |
+| `RESTAURANT_EMAIL` | Text | Your verified destination email (e.g. `averzicco@hotmail.com`) |
+| `CF_ACCOUNT_ID` | Text | Your Cloudflare Account ID |
+| `CF_EMAIL_API_TOKEN` | Secret | Cloudflare API token with **Account → Email Sending: Write** permission |
+| `FROM_EMAIL` *(optional)* | Text | Defaults to `reservations@littleitalycarpentras.fr` |
 
-## Email Delivery (Choose One — Both Have Free Tiers)
-
-> **Note:** Cloudflare Pages does not support `send_email` bindings in `wrangler.jsonc` (that binding is Workers-only). On Pages Functions, use either **Cloudflare Email Service REST API** or **Resend** below.
-
-### Option A: Cloudflare Email Service REST API
-1. Onboard `littleitalycarpentras.fr` under **Compute & AI → Email Service → Email Sending**.
-2. Create an API token with **Account → Email Sending: Write** permission.
-3. Add two secrets/variables in **Pages → Settings → Variables and Secrets**:
-   - `CF_ACCOUNT_ID` *(Text)* — your Cloudflare Account ID
-   - `CF_EMAIL_API_TOKEN` *(Secret)* — your Email Sending API token
-
-### Option B: Resend API (Free tier: 3,000 emails/month)
-1. Verify `littleitalycarpentras.fr` in [Resend](https://resend.com) and create an API key.
-2. Add `RESEND_API_KEY` as a **Secret** in **Pages → Settings → Variables and Secrets**.
-
-## Optional: Cloudflare Turnstile Anti-Bot
-If you want Turnstile verification on top of the built-in honeypot:
-1. Create a free Turnstile widget for `littleitalycarpentras.fr` in Cloudflare Dashboard.
-2. Add `TURNSTILE_SECRET` as a **Secret** in Cloudflare Pages Settings.
+> **Important:** After saving variables in Cloudflare Pages, click **Deployments → `⋯` → Retry deployment** on the latest deployment so the Pages Function picks up the new variables.

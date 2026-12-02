@@ -3,15 +3,14 @@ import {
   formatDateFr,
   jsonResponse,
   sendEmail,
-  signBookingToken,
   validateSchedule,
 } from "./_lib.js";
 
 /**
  * POST /api/reserve
- * Accepts a booking request, validates schedule & optional Turnstile,
- * emails the restaurant with signed 1-click Confirm/Decline links,
- * and sends a receipt email to the guest.
+ * Validates booking request and emails the restaurant's verified address via
+ * Cloudflare Email Service REST API, with Reply-To set to the guest and
+ * pre-filled mailto: Confirm / Decline quick-reply buttons.
  */
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -32,7 +31,7 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: true });
     }
 
-    // Optional Cloudflare Turnstile verification (active when TURNSTILE_SECRET is configured)
+    // Optional Cloudflare Turnstile verification
     if (env.TURNSTILE_SECRET) {
       const token = body.turnstileToken;
       if (typeof token !== "string" || token.length === 0 || token.length > 2048) {
@@ -104,7 +103,7 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: scheduleErr }, 400);
     }
 
-    if (!env.BOOKING_SECRET || !env.RESTAURANT_EMAIL) {
+    if (!env.RESTAURANT_EMAIL || !env.CF_ACCOUNT_ID || !env.CF_EMAIL_API_TOKEN) {
       return jsonResponse(
         {
           ok: false,
@@ -117,28 +116,27 @@ export async function onRequestPost(context) {
     }
 
     const bookingId = crypto.randomUUID().slice(0, 8).toUpperCase();
-    const payload = {
-      id: bookingId,
-      name,
-      email,
-      phone,
-      date,
-      time,
-      guests,
-      notes,
-      lang,
-      exp: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days
-    };
-
-    const token = await signBookingToken(payload, env.BOOKING_SECRET);
-    const origin = env.SITE_URL || new URL(request.url).origin;
-    const confirmUrl = `${origin}/api/respond?action=confirm&token=${encodeURIComponent(token)}`;
-    const declineUrl = `${origin}/api/respond?action=decline&token=${encodeURIComponent(token)}`;
-
     const prettyDateFr = formatDateFr(date, "fr");
     const prettyDateGuest = formatDateFr(date, lang);
 
-    // 1. Email to the restaurant owner with 1-click Confirm / Decline buttons
+    // Pre-filled mailto: quick-reply links (in the guest's language)
+    const confirmSubject = en
+      ? `Table confirmed — Little Italy Carpentras (#${bookingId})`
+      : `Réservation confirmée — Little Italy Carpentras (#${bookingId})`;
+    const confirmBody = en
+      ? `Hello ${name},\n\nWe are pleased to confirm your table for ${guests} on ${prettyDateGuest} at ${time}.\n\nSee you soon!\nLittle Italy Carpentras\n58 Avenue Pétrarque, 84200 Carpentras\nTel: 04 90 28 18 62`
+      : `Bonjour ${name},\n\nNous avons le plaisir de vous confirmer votre table pour ${guests} personne(s) le ${prettyDateGuest} à ${time}.\n\nÀ très bientôt !\nLittle Italy Carpentras\n58 Avenue Pétrarque, 84200 Carpentras\nTél : 04 90 28 18 62`;
+
+    const declineSubject = en
+      ? `Your reservation request — Little Italy Carpentras (#${bookingId})`
+      : `Votre demande de réservation — Little Italy Carpentras (#${bookingId})`;
+    const declineBody = en
+      ? `Hello ${name},\n\nUnfortunately we are fully booked for ${guests} on ${prettyDateGuest} at ${time}.\n\nPlease feel free to call us at 04 90 28 18 62 for another time!\nLittle Italy Carpentras`
+      : `Bonjour ${name},\n\nNous sommes malheureusement complets pour ${guests} personne(s) le ${prettyDateGuest} à ${time}.\n\nN'hésitez pas à nous appeler au 04 90 28 18 62 pour convenir d'un autre créneau !\nLittle Italy Carpentras`;
+
+    const confirmMailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(confirmSubject)}&body=${encodeURIComponent(confirmBody)}`;
+    const declineMailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(declineSubject)}&body=${encodeURIComponent(declineBody)}`;
+
     const ownerHtml = `
       <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1e1916;line-height:1.5;">
         <h2 style="margin:0 0 12px;color:#b84a27;">Nouvelle demande de réservation #${escapeHtml(bookingId)}</h2>
@@ -146,17 +144,17 @@ export async function onRequestPost(context) {
           <tr><td style="padding:8px 12px;font-weight:bold;">Date</td><td style="padding:8px 12px;">${escapeHtml(prettyDateFr)}</td></tr>
           <tr><td style="padding:8px 12px;font-weight:bold;">Heure</td><td style="padding:8px 12px;">${escapeHtml(time)}</td></tr>
           <tr><td style="padding:8px 12px;font-weight:bold;">Personnes</td><td style="padding:8px 12px;">${guests}</td></tr>
-          <tr><td style="padding:8px 12px;font-weight:bold;">Client</td><td style="padding:8px 12px;">${escapeHtml(name)}</td></tr>
+          <tr><td style="padding:8px 12px;font-weight:bold;">Client</td><td style="padding:8px 12px;">${escapeHtml(name)} (${lang.toUpperCase()})</td></tr>
           <tr><td style="padding:8px 12px;font-weight:bold;">Téléphone</td><td style="padding:8px 12px;"><a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a></td></tr>
           <tr><td style="padding:8px 12px;font-weight:bold;">E-mail</td><td style="padding:8px 12px;">${escapeHtml(email)}</td></tr>
           ${notes ? `<tr><td style="padding:8px 12px;font-weight:bold;">Message</td><td style="padding:8px 12px;">${escapeHtml(notes)}</td></tr>` : ""}
         </table>
-        <p style="margin:0 0 16px;">Cliquez sur un bouton ci-dessous pour répondre automatiquement au client :</p>
+        <p style="margin:0 0 14px;">Répondez directement à cet e-mail ou utilisez un modèle pré-rempli :</p>
         <p style="margin:0 0 24px;">
-          <a href="${confirmUrl}" style="display:inline-block;background:#2f5d3a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;margin-right:10px;">Confirmer la table</a>
-          <a href="${declineUrl}" style="display:inline-block;background:#b84a27;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;">Refuser (Complet)</a>
+          <a href="${confirmMailto}" style="display:inline-block;background:#2f5d3a;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:bold;margin-right:10px;">Confirmer par e-mail</a>
+          <a href="${declineMailto}" style="display:inline-block;background:#b84a27;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:bold;">Refuser (Complet)</a>
         </p>
-        <p style="font-size:12px;color:#5c534c;">Little Italy Carpentras — Réservation en ligne</p>
+        <p style="font-size:12px;color:#5c534c;">Little Italy Carpentras — Réservation en ligne (Reply-To : ${escapeHtml(email)})</p>
       </div>
     `;
 
@@ -165,13 +163,12 @@ export async function onRequestPost(context) {
       `Date : ${prettyDateFr}`,
       `Heure : ${time}`,
       `Personnes : ${guests}`,
-      `Client : ${name}`,
+      `Client : ${name} (${lang.toUpperCase()})`,
       `Téléphone : ${phone}`,
       `E-mail : ${email}`,
       notes ? `Message : ${notes}` : null,
       "",
-      `Confirmer : ${confirmUrl}`,
-      `Refuser : ${declineUrl}`,
+      `Répondez simplement à cet e-mail pour confirmer ou refuser au client.`,
     ].filter(Boolean).join("\n");
 
     await sendEmail(env, {
@@ -181,58 +178,6 @@ export async function onRequestPost(context) {
       html: ownerHtml,
       text: ownerText,
     });
-
-    // 2. Receipt email to the guest
-    const guestSubject = en
-      ? `Reservation request received — Little Italy Carpentras (#${bookingId})`
-      : `Demande de réservation reçue — Little Italy Carpentras (#${bookingId})`;
-
-    const guestHtml = en
-      ? `
-        <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1e1916;line-height:1.5;">
-          <h2 style="color:#b84a27;">Thank you, ${escapeHtml(name)}!</h2>
-          <p>We have received your reservation request at <strong>Little Italy Carpentras</strong>:</p>
-          <ul>
-            <li><strong>Date:</strong> ${escapeHtml(prettyDateGuest)}</li>
-            <li><strong>Time:</strong> ${escapeHtml(time)}</li>
-            <li><strong>Guests:</strong> ${guests}</li>
-          </ul>
-          <p><strong>Please note:</strong> your table is not confirmed yet. You will receive a confirmation email shortly.</p>
-          <p>Need to change or cancel? Call us at <a href="tel:+33490281862">04 90 28 18 62</a>.</p>
-          <p style="font-size:13px;color:#5c534c;">Little Italy — 58 Avenue Pétrarque, 84200 Carpentras</p>
-        </div>
-      `
-      : `
-        <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1e1916;line-height:1.5;">
-          <h2 style="color:#b84a27;">Merci ${escapeHtml(name)} !</h2>
-          <p>Nous avons bien reçu votre demande de réservation chez <strong>Little Italy Carpentras</strong> :</p>
-          <ul>
-            <li><strong>Date :</strong> ${escapeHtml(prettyDateGuest)}</li>
-            <li><strong>Heure :</strong> ${escapeHtml(time)}</li>
-            <li><strong>Personnes :</strong> ${guests}</li>
-          </ul>
-          <p><strong>À noter :</strong> votre table sera définitivement réservée dès réception de notre e-mail de confirmation.</p>
-          <p>Besoin de modifier ou d'annuler ? Appelez-nous au <a href="tel:+33490281862">04 90 28 18 62</a>.</p>
-          <p style="font-size:13px;color:#5c534c;">Little Italy — 58 Avenue Pétrarque, 84200 Carpentras</p>
-        </div>
-      `;
-
-    const guestText = en
-      ? `Thank you ${name}!\nWe received your reservation request at Little Italy Carpentras:\nDate: ${prettyDateGuest}\nTime: ${time}\nGuests: ${guests}\n\nYour table will be confirmed by email shortly.\nPhone: 04 90 28 18 62\n58 Avenue Pétrarque, 84200 Carpentras`
-      : `Merci ${name} !\nNous avons bien reçu votre demande de réservation chez Little Italy Carpentras :\nDate : ${prettyDateGuest}\nHeure : ${time}\nPersonnes : ${guests}\n\nVous recevrez un e-mail de confirmation très prochainement.\nTél : 04 90 28 18 62\n58 Avenue Pétrarque, 84200 Carpentras`;
-
-    // Send guest receipt (non-fatal if guest email fails, since restaurant already received it)
-    try {
-      await sendEmail(env, {
-        to: email,
-        replyTo: env.RESTAURANT_EMAIL,
-        subject: guestSubject,
-        html: guestHtml,
-        text: guestText,
-      });
-    } catch (err) {
-      console.error("Guest receipt email failed:", err);
-    }
 
     return jsonResponse({ ok: true, id: bookingId });
   } catch (err) {

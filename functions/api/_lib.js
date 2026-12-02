@@ -1,5 +1,5 @@
 /**
- * Shared helpers for Little Italy Carpentras native reservation Pages Functions.
+ * Shared helpers for Little Italy Carpentras native reservation Pages Function.
  */
 
 export const LUNCH_SLOTS = ["12:00", "12:30", "13:00", "13:30"];
@@ -20,17 +20,6 @@ export function jsonResponse(data, status = 200) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-    },
-  });
-}
-
-export function htmlResponse(html, status = 200) {
-  return new Response(html, {
-    status,
-    headers: {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Robots-Tag": "noindex, nofollow",
     },
   });
 }
@@ -66,7 +55,6 @@ export function validateSchedule(dateStr, timeStr, lang = "fr") {
     return en ? "Please choose today or a future date." : "Veuillez choisir une date à partir d'aujourd'hui.";
   }
 
-  // Max 60 days ahead
   const [y, m, d] = dateStr.split("-").map(Number);
   const targetUtc = Date.UTC(y, m - 1, d);
   const [ty, tm, td] = today.split("-").map(Number);
@@ -106,156 +94,42 @@ export function formatDateFr(dateStr, lang = "fr") {
   }).format(date);
 }
 
-/* Base64url helpers */
-function toBase64Url(bytes) {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function fromBase64Url(str) {
-  const padded = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
-  const binary = atob(padded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return bytes;
-}
-
-async function importHmacKey(secret) {
-  return crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign", "verify"]
-  );
-}
-
 /**
- * Sign a booking payload into a compact stateless token (payload.sig).
- */
-export async function signBookingToken(payload, secret) {
-  const payloadBytes = new TextEncoder().encode(JSON.stringify(payload));
-  const payloadB64 = toBase64Url(payloadBytes);
-  const key = await importHmacKey(secret);
-  const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payloadB64));
-  const sigB64 = toBase64Url(new Uint8Array(sigBuf));
-  return `${payloadB64}.${sigB64}`;
-}
-
-/**
- * Verify a signed booking token using Web Crypto constant-time HMAC verification.
- * Returns decoded payload object or null if invalid/expired.
- */
-export async function verifyBookingToken(token, secret) {
-  if (typeof token !== "string" || !token.includes(".")) return null;
-  const parts = token.split(".");
-  if (parts.length !== 2) return null;
-  const [payloadB64, sigB64] = parts;
-
-  try {
-    const key = await importHmacKey(secret);
-    const actualBytes = fromBase64Url(sigB64);
-    const valid = await crypto.subtle.verify(
-      "HMAC",
-      key,
-      actualBytes,
-      new TextEncoder().encode(payloadB64)
-    );
-    if (!valid) return null;
-
-    const payload = JSON.parse(new TextDecoder().decode(fromBase64Url(payloadB64)));
-    if (!payload || typeof payload.exp !== "number" || Date.now() > payload.exp) {
-      return null;
-    }
-    return payload;
-  } catch (_) {
-    return null;
-  }
-}
-
-/**
- * Send transactional email via:
- * 1. Cloudflare Email Service binding (env.EMAIL — Workers / Workers Static Assets)
- * 2. Cloudflare Email Service REST API (env.CF_ACCOUNT_ID + env.CF_EMAIL_API_TOKEN — Pages Functions)
- * 3. Resend REST API (env.RESEND_API_KEY)
+ * Send transactional email via Cloudflare Email Service REST API
+ * (works on Cloudflare Free plan when sending to a verified destination address).
  */
 export async function sendEmail(env, { to, subject, html, text, replyTo }) {
   const fromEmail = env.FROM_EMAIL || "reservations@littleitalycarpentras.fr";
   const fromName = env.FROM_NAME || "Little Italy Carpentras";
 
-  // 1. Cloudflare Email Service binding
-  if (env.EMAIL && typeof env.EMAIL.send === "function") {
-    const msg = {
-      to,
-      from: { email: fromEmail, name: fromName },
-      subject,
-      html,
-      text,
-    };
-    if (replyTo) msg.replyTo = replyTo;
-    await env.EMAIL.send(msg);
-    return;
+  if (!env.CF_ACCOUNT_ID || !env.CF_EMAIL_API_TOKEN) {
+    throw new Error("Missing CF_ACCOUNT_ID or CF_EMAIL_API_TOKEN.");
   }
 
-  // 2. Cloudflare Email Service REST API (works on Cloudflare Pages Functions)
-  if (env.CF_ACCOUNT_ID && env.CF_EMAIL_API_TOKEN) {
-    const body = {
-      to: Array.isArray(to) ? to : [to],
-      from: { address: fromEmail, name: fromName },
-      subject,
-      html,
-      text,
-    };
-    if (replyTo) body.reply_to = replyTo;
+  const body = {
+    to: Array.isArray(to) ? to : [to],
+    from: { address: fromEmail, name: fromName },
+    subject,
+    html,
+    text,
+  };
+  if (replyTo) body.reply_to = replyTo;
 
-    const res = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${env.CF_EMAIL_API_TOKEN}`,
-          "Content-Type": "application/json",
-        },
-        signal: AbortSignal.timeout(10_000),
-        body: JSON.stringify(body),
-      }
-    );
-
-    if (!res.ok) {
-      const errBody = await res.text().catch(() => "");
-      throw new Error(`Cloudflare Email API error ${res.status}: ${errBody.slice(0, 200)}`);
-    }
-    return;
-  }
-
-  // 3. Resend API
-  if (env.RESEND_API_KEY) {
-    const body = {
-      from: `${fromName} <${fromEmail}>`,
-      to: Array.isArray(to) ? to : [to],
-      subject,
-      html,
-      text,
-    };
-    if (replyTo) body.reply_to = replyTo;
-
-    const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`,
+    {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${env.CF_EMAIL_API_TOKEN}`,
         "Content-Type": "application/json",
       },
       signal: AbortSignal.timeout(10_000),
       body: JSON.stringify(body),
-    });
-
-    if (!res.ok) {
-      const errBody = await res.text().catch(() => "");
-      throw new Error(`Resend error ${res.status}: ${errBody.slice(0, 200)}`);
     }
-    return;
-  }
+  );
 
-  throw new Error("No email transport configured (set CF_ACCOUNT_ID + CF_EMAIL_API_TOKEN, RESEND_API_KEY, or EMAIL binding).");
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => "");
+    throw new Error(`Cloudflare Email API error ${res.status}: ${errBody.slice(0, 200)}`);
+  }
 }
