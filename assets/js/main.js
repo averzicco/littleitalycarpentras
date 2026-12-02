@@ -122,10 +122,178 @@
     },
   };
 
-  // Save original French HTML for every [data-i18n] element
+  // English menu translations (names, descriptions, badges, wines, gallery captions)
+  const menuEnNames = {
+    "Petite assiette de salade roquette": "Small Arugula Salad",
+    "Bruschetta tomates, mozzarella": "Tomato & Mozzarella Bruschetta",
+    "Bruschetta aux légumes": "Vegetable Bruschetta",
+    "Bruschetta avec mortadella": "Mortadella Bruschetta",
+    "Bruschetta chèvre et chorizo": "Goat Cheese & Chorizo Bruschetta",
+    "Bruschetta aux champignons, jambon et gorgonzola": "Mushroom, Ham & Gorgonzola Bruschetta",
+    "Bruschetta au saumon": "Salmon Bruschetta",
+    "Bruschetta aux fromages italiens": "Italian Cheeses Bruschetta",
+    "Bruschetta au magret": "Smoked Duck Breast Bruschetta",
+    "Bruschetta à la truffe et jambon cru": "Truffle & Cured Ham Bruschetta",
+    "Pâtes avec chorizo": "Pasta with Chorizo",
+    "Pâtes primavera": "Pasta Primavera",
+    "Pâtes aux anchois": "Pasta with Anchovies",
+    "Pâtes aux fromages italiens": "Four Italian Cheeses Pasta",
+    "Pâtes à la méditerranéenne": "Mediterranean Pasta",
+    "Pâtes ortolana": "Pasta Ortolana",
+    "Pâtes à la forestiera": "Pasta alla Forestiera",
+    "Pâtes Parma": "Pasta Parma",
+    "Pâtes saumon, courgettes et pistaches": "Salmon, Zucchini & Pistachio Pasta",
+    "Pâtes à la matesina": "Pasta alla Matesina",
+    "Pâtes à la truffe": "Truffle Pasta",
+    "Pâtes tartufata": "Pasta Tartufata",
+    "Risotto aux légumes": "Vegetable Risotto",
+    "Risotto magret de canard fumé et champignons": "Smoked Duck Breast & Mushroom Risotto",
+    "Risotto au saumon et anchois": "Salmon & Anchovy Risotto",
+    "Risotto speck et gorgonzola": "Speck & Gorgonzola Risotto",
+    "Risotto à la truffe": "Truffle Risotto",
+    "Pizza Jambon": "Ham Pizza",
+    "Pizza Champignons et Jambon": "Mushroom & Ham Pizza",
+    "Pizza Végétarienne": "Vegetarian Pizza",
+    "Pizza Trois Fromages": "Three Cheese Pizza",
+    "Pizza Roquette": "Arugula & Parma Ham Pizza (Roquette)",
+    "Pizza 3 Viandes": "Three Meats Pizza",
+    "Pizza Saumon": "Smoked Salmon Pizza",
+    "Pizza au magret": "Smoked Duck Breast Pizza",
+    "Pizza à la truffe": "Truffle Pizza",
+    "Panna Cotta à l’ancienne": "Traditional Panna Cotta",
+    "Fondant au chocolat à la noisette": "Hazelnut Chocolate Fondant",
+    "Assiette de fromages italiens": "Italian Cheese Plate",
+    "Coupe de glace 2 boules": "2-Scoop Ice Cream Sundae",
+    "Coupe de glace 3 boules": "3-Scoop Ice Cream Sundae",
+    "Sirop de fruits 20 cl": "Fruit Syrup 20cl",
+    "Jus de fruits (Multi-fruits) 20 cl": "Fruit Juice (Multi-fruit) 20cl",
+    "Bière italienne 33 cl": "Italian Beer 33cl",
+    "Café 6 cl": "Espresso 6cl",
+    "Thé 20 cl": "Tea 20cl",
+    "Pâtes montanara": "Pasta Montanara",
+    "Risotto au magret": "Smoked Duck Risotto",
+    "Bruschetta à la truffe": "Truffle Bruschetta",
+    "Tiramisù maison": "Homemade Tiramisù",
+    "Fondant au chocolat": "Chocolate Fondant",
+  };
+
+  const menuEnDescs = {
+    "Pain grillé garni de mozzarella et tomates, gratiné et accompagné de roquette.": "Toasted bread topped with mozzarella and tomatoes, oven-gratinated and served with arugula.",
+    "Pain grillé garni de légumes, gratiné et accompagné de roquette.": "Toasted bread topped with vegetables, oven-gratinated and served with arugula.",
+    "Pain grillé garni de mortadelle, tapenade d’olives, ricotta et pistaches, gratiné et accompagné de roquette.": "Toasted bread topped with mortadella, olive tapenade, ricotta and pistachios, gratinated and served with arugula.",
+    "Pain grillé garni de fromage de chèvre et chorizo, gratiné et accompagné de roquette.": "Toasted bread topped with goat cheese and chorizo, oven-gratinated and served with arugula.",
+    "Pain grillé garni de champignons, jambon et gorgonzola, gratiné et accompagné de roquette.": "Toasted bread topped with mushrooms, ham and gorgonzola, oven-gratinated and served with arugula.",
+    "Pain grillé garni de saumon et mozzarella, gratiné et accompagné de roquette.": "Toasted bread topped with salmon and mozzarella, oven-gratinated and served with arugula.",
+    "Pain grillé garni de gorgonzola, mozzarella et ricotta, gratiné et accompagné de roquette.": "Toasted bread topped with gorgonzola, mozzarella and ricotta, oven-gratinated and served with arugula.",
+    "Pain grillé garni de magret fumé, tomates séchées et mozzarella, gratiné et accompagné de roquette.": "Toasted bread topped with smoked duck breast, sun-dried tomatoes and mozzarella, gratinated and served with arugula.",
+    "Pain grillé garni de purée de champignons et truffe, jambon cru et mozzarella, gratiné et accompagné de roquette.": "Toasted bread topped with mushroom & truffle cream, cured ham and mozzarella, gratinated and served with arugula.",
+    "Chorizo, gorgonzola, sauce tomate et parmesan.": "Chorizo, gorgonzola, tomato sauce and parmesan.",
+    "Légumes de saison.": "Seasonal vegetables.",
+    "Anchois, tapenade d’olives et câpres.": "Anchovies, olive tapenade and capers.",
+    "Gorgonzola, ricotta, parmesan et mozzarella.": "Gorgonzola, ricotta, parmesan and mozzarella.",
+    "Courgettes, fromage de chèvre et tomates fraîches.": "Zucchini, goat cheese and fresh tomatoes.",
+    "Speck, artichauts, tomates séchées et câpres.": "Speck cured ham, artichokes, sun-dried tomatoes and capers.",
+    "Champignons, jambon cru et gorgonzola.": "Mushrooms, cured ham and gorgonzola.",
+    "Jambon cru, tomates séchées, chèvre et parmesan.": "Cured ham, sun-dried tomatoes, goat cheese and parmesan.",
+    "Saumon fumé, courgettes et pistaches.": "Smoked salmon, zucchini and pistachios.",
+    "Magret de canard fumé, ricotta et copeaux de parmesan.": "Smoked duck breast, ricotta and parmesan shavings.",
+    "Purée de champignons et truffe, copeaux de parmesan.": "Mushroom & truffle cream, parmesan shavings.",
+    "Purée de champignons et truffe, tomates séchées et pancetta.": "Mushroom & truffle cream, sun-dried tomatoes and pancetta.",
+    "Légumes frais de saison.": "Fresh seasonal vegetables.",
+    "Magret de canard fumé et champignons.": "Smoked duck breast and mushrooms.",
+    "Pancetta, artichauts, tapenade d’olives et parmesan.": "Pancetta, artichokes, olive tapenade and parmesan.",
+    "Saumon et anchois.": "Salmon and anchovies.",
+    "Speck et gorgonzola fondant.": "Speck cured ham and creamy gorgonzola.",
+    "Purée de champignons et truffe, parmesan et ricotta.": "Mushroom & truffle cream, parmesan and ricotta.",
+    "Sauce tomate, mozzarella.": "Tomato sauce, mozzarella.",
+    "Sauce tomate, mozzarella, jambon.": "Tomato sauce, mozzarella, ham.",
+    "Sauce tomate, mozzarella, jambon, champignons.": "Tomato sauce, mozzarella, ham, mushrooms.",
+    "Sauce tomate, mozzarella, jambon, œuf.": "Tomato sauce, mozzarella, ham, egg.",
+    "Sauce tomate, mozzarella, jambon, pancetta, oignons.": "Tomato sauce, mozzarella, ham, pancetta, onions.",
+    "Sauce tomate, mozzarella, chèvre, jambon, œuf.": "Tomato sauce, mozzarella, goat cheese, ham, egg.",
+    "Sauce tomate, mozzarella, gorgonzola, chorizo, champignons.": "Tomato sauce, mozzarella, gorgonzola, chorizo, mushrooms.",
+    "Sauce tomate, mozzarella, oignons, chorizo, poivrons.": "Tomato sauce, mozzarella, onions, chorizo, bell peppers.",
+    "Sauce tomate, mozzarella, courgettes, champignons, poivrons, oignons.": "Tomato sauce, mozzarella, zucchini, mushrooms, bell peppers, onions.",
+    "Sauce tomate, mozzarella, ricotta, gorgonzola.": "Tomato sauce, mozzarella, ricotta, gorgonzola.",
+    "Sauce tomate, mozzarella, jambon cru, roquette, copeaux de parmesan.": "Tomato sauce, mozzarella, cured ham, arugula, parmesan shavings.",
+    "Crème fraîche, mozzarella, jambon cru, jambon, chorizo.": "Crème fraîche, mozzarella, cured ham, ham, chorizo.",
+    "Crème fraîche, mozzarella, ricotta, speck, champignons, oignons.": "Crème fraîche, mozzarella, ricotta, speck, mushrooms, onions.",
+    "Crème fraîche, mozzarella, saumon fumé, tomate fraîche.": "Crème fraîche, mozzarella, smoked salmon, fresh tomato.",
+    "Sauce tomate, mozzarella, speck, gorgonzola, artichaut.": "Tomato sauce, mozzarella, speck, gorgonzola, artichoke.",
+    "Crème fraîche, mozzarella, pancetta, gorgonzola, courgettes, roquette.": "Crème fraîche, mozzarella, pancetta, gorgonzola, zucchini, arugula.",
+    "Crème fraîche, mozzarella, tapenade d’olives, courgettes, roquette et mortadelle.": "Crème fraîche, mozzarella, olive tapenade, zucchini, arugula and mortadella.",
+    "Sauce tomate, mozzarella, magret de canard fumé, chèvre, oignons, parmesan.": "Tomato sauce, mozzarella, smoked duck breast, goat cheese, onions, parmesan.",
+    "Crème fraîche, mozzarella, champignons, purée de champignons et truffe.": "Crème fraîche, mozzarella, mushrooms, mushroom & truffle cream.",
+    "Crème fraîche, mozzarella, saumon fumé, ricotta, roquette, courgettes et pistaches.": "Crème fraîche, mozzarella, smoked salmon, ricotta, arugula, zucchini and pistachios.",
+    "Crème fraîche, mozzarella, purée de champignons et truffe, chèvre, jambon cru, roquette.": "Crème fraîche, mozzarella, mushroom & truffle cream, goat cheese, cured ham, arugula.",
+    "Aromatisée aux agrumes.": "Infused with citrus.",
+    "Flan italien fait maison avec amaretti, amandes, raisins secs et rhum.": "Homemade Piedmontese custard with amaretti cookies, almonds, raisins and rum.",
+    "Aromatisé au café et Amaretto.": "Flavored with espresso and Amaretto.",
+    "Servi avec sa boule de glace vanille.": "Served with a scoop of vanilla ice cream.",
+    "Fraise, Pêche, Grenadine.": "Strawberry, Peach, Grenadine.",
+    "Peroni ou Moretti selon disponibilité.": "Peroni or Moretti subject to availability.",
+    "Le café décaféiné n’est pas disponible.": "Decaf coffee is not available.",
+    "Vin pétillant Lambrusco et sirop de pêche.": "Sparkling Lambrusco wine and peach syrup.",
+    "Vin pétillant Lambrusco et sirop de fraise.": "Sparkling Lambrusco wine and strawberry syrup.",
+    "Vin pétillant Lambrusco et sirop de grenadine.": "Sparkling Lambrusco wine and grenadine syrup.",
+    "Aperol Spritz et Prosecco.": "Aperol Spritz and Prosecco.",
+    "Eau-de-vie italienne.": "Italian grape brandy.",
+  };
+
+  const badgeEn = {
+    "Végétarien": "Vegetarian",
+    "Truffe": "Truffle",
+    "Coup de cœur": "Favorite",
+  };
+
+  const wineEn = {
+    "<strong>Rouge</strong> — Chianti D.O.C.G. « Torre degli Eremi » 2022": "<strong>Red</strong> — Chianti D.O.C.G. “Torre degli Eremi” 2022",
+    "<strong>Rouge</strong> — Montepulciano d’Abruzzo D.O.C. « Torre degli Eremi » 2021": "<strong>Red</strong> — Montepulciano d’Abruzzo D.O.C. “Torre degli Eremi” 2021",
+    "<strong>Rouge</strong> — Vin rouge italien « Vallefiore »": "<strong>Red</strong> — Italian Red Wine “Vallefiore”",
+    "<strong>Blanc</strong> — Pinot Grigio delle Venezie I.G.T. « Le Colline dei Filari » 2023": "<strong>White</strong> — Pinot Grigio delle Venezie I.G.T. “Le Colline dei Filari” 2023",
+    "<strong>Blanc</strong> — Vin blanc italien « Vallefiore »": "<strong>White</strong> — Italian White Wine “Vallefiore”",
+    "<strong>Rosé</strong> — Rosato delle Venezie I.G.T. « Le Colline dei Filari » 2023": "<strong>Rosé</strong> — Rosato delle Venezie I.G.T. “Le Colline dei Filari” 2023",
+  };
+
+  // Save original French HTML/text for reversible FR <-> EN toggling
   const frOriginals = new Map();
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     frOriginals.set(el, el.innerHTML);
+  });
+
+  const menuTextOriginals = [];
+  document.querySelectorAll(".menu-item-name").forEach((el) => {
+    const firstNode = el.firstChild;
+    if (firstNode && firstNode.nodeType === Node.TEXT_NODE) {
+      const fr = firstNode.nodeValue.trim();
+      if (menuEnNames[fr]) {
+        menuTextOriginals.push({ type: "textNode", node: firstNode, fr, en: menuEnNames[fr], trail: el.children.length ? " " : "" });
+      }
+    }
+  });
+  document.querySelectorAll(".menu-item-desc").forEach((el) => {
+    const fr = el.textContent.trim();
+    if (menuEnDescs[fr]) {
+      menuTextOriginals.push({ type: "text", el, fr, en: menuEnDescs[fr] });
+    }
+  });
+  document.querySelectorAll(".dish-badge").forEach((el) => {
+    const fr = el.textContent.trim();
+    if (badgeEn[fr]) {
+      menuTextOriginals.push({ type: "text", el, fr, en: badgeEn[fr] });
+    }
+  });
+  document.querySelectorAll(".wine-table tbody td:first-child").forEach((el) => {
+    const fr = el.innerHTML.trim();
+    if (wineEn[fr]) {
+      menuTextOriginals.push({ type: "html", el, fr, en: wineEn[fr] });
+    }
+  });
+  document.querySelectorAll(".gallery-card-caption").forEach((el) => {
+    const fr = el.textContent.trim();
+    if (menuEnNames[fr]) {
+      menuTextOriginals.push({ type: "text", el, fr, en: menuEnNames[fr] });
+    }
   });
 
   function renderAnnouncement() {
@@ -153,10 +321,21 @@
       }
     });
 
+    menuTextOriginals.forEach((item) => {
+      const val = currentLang === "en" ? item.en : item.fr;
+      if (item.type === "textNode") {
+        item.node.nodeValue = val + item.trail;
+      } else if (item.type === "html") {
+        item.el.innerHTML = val;
+      } else {
+        item.el.textContent = val;
+      }
+    });
+
     const searchInputEl = document.getElementById("menu-search");
     if (searchInputEl) {
       searchInputEl.placeholder = currentLang === "en"
-        ? "Search a dish or ingredient (truffle, salmon…)"
+        ? "Search a dish or ingredient (truffle, duck, salmon…)"
         : "Rechercher un plat ou ingrédient (truffe, saumon…)";
     }
 
@@ -172,6 +351,9 @@
 
     updateOpeningStatus();
     renderAnnouncement();
+    if (searchInput && searchInput.value.trim() !== "") {
+      applyMenuFilters();
+    }
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
