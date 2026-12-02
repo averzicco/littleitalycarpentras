@@ -103,13 +103,18 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: scheduleErr }, 400);
     }
 
-    if (!env.RESTAURANT_EMAIL || !env.CF_ACCOUNT_ID || !env.CF_EMAIL_API_TOKEN) {
+    const missingVars = ["RESTAURANT_EMAIL", "CF_ACCOUNT_ID", "CF_EMAIL_API_TOKEN"].filter(
+      (k) => !env[k] || String(env[k]).trim() === ""
+    );
+    if (missingVars.length > 0) {
+      console.error("Missing env vars:", missingVars.join(", "));
       return jsonResponse(
         {
           ok: false,
+          missing: missingVars,
           error: en
-            ? "Online booking is not configured yet. Please call 04 90 28 18 62 to book."
-            : "La réservation en ligne n'est pas encore configurée. Veuillez appeler le 04 90 28 18 62.",
+            ? `Online booking is missing config (${missingVars.join(", ")}). Please call 04 90 28 18 62.`
+            : `Configuration incomplète (${missingVars.join(", ")}). Veuillez appeler le 04 90 28 18 62.`,
         },
         503
       );
