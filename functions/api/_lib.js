@@ -45,14 +45,18 @@ export function getParisToday() {
  * - Sunday: Dinner only (18:30–21:30)
  */
 export function validateSchedule(dateStr, timeStr, lang = "fr") {
-  const en = lang === "en";
+  const tr = (fr, en, it) => (lang === "en" ? en : lang === "it" ? it : fr);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-    return en ? "Invalid date format." : "Format de date invalide.";
+    return tr("Format de date invalide.", "Invalid date format.", "Formato data non valido.");
   }
 
   const today = getParisToday();
   if (dateStr < today) {
-    return en ? "Please choose today or a future date." : "Veuillez choisir une date à partir d'aujourd'hui.";
+    return tr(
+      "Veuillez choisir une date à partir d'aujourd'hui.",
+      "Please choose today or a future date.",
+      "Scegli una data a partire da oggi."
+    );
   }
 
   const [y, m, d] = dateStr.split("-").map(Number);
@@ -60,23 +64,35 @@ export function validateSchedule(dateStr, timeStr, lang = "fr") {
   const [ty, tm, td] = today.split("-").map(Number);
   const todayUtc = Date.UTC(ty, tm - 1, td);
   if ((targetUtc - todayUtc) / 86_400_000 > 60) {
-    return en
-      ? "Online reservations are open up to 60 days in advance."
-      : "Les réservations en ligne sont ouvertes jusqu'à 60 jours à l'avance.";
+    return tr(
+      "Les réservations en ligne sont ouvertes jusqu'à 60 jours à l'avance.",
+      "Online reservations are open up to 60 days in advance.",
+      "Le prenotazioni online sono aperte fino a 60 giorni in anticipo."
+    );
   }
 
   const dayOfWeek = new Date(targetUtc).getUTCDay(); // 0=Sun, 1=Mon, ...
   if (dayOfWeek === 1) {
-    return en
-      ? "The restaurant is closed on Mondays."
-      : "Le restaurant est fermé le lundi.";
+    return tr(
+      "Le restaurant est fermé le lundi.",
+      "The restaurant is closed on Mondays.",
+      "Il ristorante è chiuso il lunedì."
+    );
   }
 
   const allowedSlots = dayOfWeek === 0 ? DINNER_SLOTS : [...LUNCH_SLOTS, ...DINNER_SLOTS];
   if (!allowedSlots.includes(timeStr)) {
     return dayOfWeek === 0
-      ? (en ? "On Sundays we are only open for dinner (6:30 PM – 9:30 PM)." : "Le dimanche, nous sommes ouverts uniquement le soir (18h30 – 21h30).")
-      : (en ? "Please choose a valid service time." : "Veuillez choisir un créneau horaire valide.");
+      ? tr(
+          "Le dimanche, nous sommes ouverts uniquement le soir (18h30 – 21h30).",
+          "On Sundays we are only open for dinner (6:30 PM – 9:30 PM).",
+          "La domenica siamo aperti solo a cena (18:30 – 21:30)."
+        )
+      : tr(
+          "Veuillez choisir un créneau horaire valide.",
+          "Please choose a valid service time.",
+          "Scegli un orario valido."
+        );
   }
 
   return null;
@@ -85,7 +101,8 @@ export function validateSchedule(dateStr, timeStr, lang = "fr") {
 export function formatDateFr(dateStr, lang = "fr") {
   const [y, m, d] = dateStr.split("-").map(Number);
   const date = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
-  return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "fr-FR", {
+  const locale = lang === "en" ? "en-GB" : lang === "it" ? "it-IT" : "fr-FR";
+  return new Intl.DateTimeFormat(locale, {
     weekday: "long",
     day: "numeric",
     month: "long",
