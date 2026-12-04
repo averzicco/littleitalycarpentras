@@ -23,8 +23,9 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: false, error: "Requête JSON invalide." }, 400);
     }
 
-    const lang = body.lang === "en" ? "en" : "fr";
+    const lang = body.lang === "en" ? "en" : body.lang === "it" ? "it" : "fr";
     const en = lang === "en";
+    const it = lang === "it";
 
     // Silent honeypot check
     if (body.website && String(body.website).trim() !== "") {
@@ -134,20 +135,28 @@ export async function onRequestPost(context) {
     const prettyDateFr = formatDateFr(date, "fr");
     const prettyDateGuest = formatDateFr(date, lang);
 
-    // Pre-filled mailto: quick-reply links (in the guest's language)
+    // Pre-filled mailto: quick-reply links (in the guest's language: FR / EN / IT)
     const confirmSubject = en
       ? `Table confirmed — Little Italy Carpentras (#${bookingId})`
-      : `Réservation confirmée — Little Italy Carpentras (#${bookingId})`;
+      : it
+        ? `Tavolo confermato — Little Italy Carpentras (#${bookingId})`
+        : `Réservation confirmée — Little Italy Carpentras (#${bookingId})`;
     const confirmBody = en
       ? `Hello ${name},\n\nWe are pleased to confirm your table for ${guests} on ${prettyDateGuest} at ${time}.\n\nSee you soon!\nLittle Italy Carpentras\n58 Avenue Pétrarque, 84200 Carpentras\nTel: 04 90 28 18 62`
-      : `Bonjour ${name},\n\nNous avons le plaisir de vous confirmer votre table pour ${guests} personne(s) le ${prettyDateGuest} à ${time}.\n\nÀ très bientôt !\nLittle Italy Carpentras\n58 Avenue Pétrarque, 84200 Carpentras\nTél : 04 90 28 18 62`;
+      : it
+        ? `Ciao ${name},\n\nSiamo lieti di confermare il tuo tavolo per ${guests} persone il ${prettyDateGuest} alle ${time}.\n\nA presto!\nLittle Italy Carpentras\n58 Avenue Pétrarque, 84200 Carpentras\nTel: 04 90 28 18 62`
+        : `Bonjour ${name},\n\nNous avons le plaisir de vous confirmer votre table pour ${guests} personne(s) le ${prettyDateGuest} à ${time}.\n\nÀ très bientôt !\nLittle Italy Carpentras\n58 Avenue Pétrarque, 84200 Carpentras\nTél : 04 90 28 18 62`;
 
     const declineSubject = en
       ? `Your reservation request — Little Italy Carpentras (#${bookingId})`
-      : `Votre demande de réservation — Little Italy Carpentras (#${bookingId})`;
+      : it
+        ? `La tua richiesta di prenotazione — Little Italy Carpentras (#${bookingId})`
+        : `Votre demande de réservation — Little Italy Carpentras (#${bookingId})`;
     const declineBody = en
       ? `Hello ${name},\n\nUnfortunately we are fully booked for ${guests} on ${prettyDateGuest} at ${time}.\n\nPlease feel free to call us at 04 90 28 18 62 for another time!\nLittle Italy Carpentras`
-      : `Bonjour ${name},\n\nNous sommes malheureusement complets pour ${guests} personne(s) le ${prettyDateGuest} à ${time}.\n\nN'hésitez pas à nous appeler au 04 90 28 18 62 pour convenir d'un autre créneau !\nLittle Italy Carpentras`;
+      : it
+        ? `Ciao ${name},\n\nPurtroppo siamo al completo per ${guests} persone il ${prettyDateGuest} alle ${time}.\n\nChiamaci pure allo 04 90 28 18 62 per scegliere un altro giorno o orario!\nLittle Italy Carpentras`
+        : `Bonjour ${name},\n\nNous sommes malheureusement complets pour ${guests} personne(s) le ${prettyDateGuest} à ${time}.\n\nN'hésitez pas à nous appeler au 04 90 28 18 62 pour convenir d'un autre créneau !\nLittle Italy Carpentras`;
 
     const confirmMailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(confirmSubject)}&body=${encodeURIComponent(confirmBody)}`;
     const declineMailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(declineSubject)}&body=${encodeURIComponent(declineBody)}`;
