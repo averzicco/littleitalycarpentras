@@ -33,15 +33,16 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Little Italy Carpentras — Summary for AI">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (non-render-blocking, CSP-safe) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link id="google-fonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Preload Hero Image -->
-  <link rel="preload" as="image" href="/assets/img/dishes/pizza-roquette.webp" type="image/webp">
+  <!-- Preload Hero LCP Image -->
+  <link rel="preload" as="image" href="/assets/img/dishes/pizza-roquette.webp" imagesrcset="/assets/img/dishes/pizza-roquette-720.webp 720w, /assets/img/dishes/pizza-roquette.webp 1280w" imagesizes="100vw" fetchpriority="high" type="image/webp">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <!-- Structured Data: Restaurant -->
@@ -209,7 +210,7 @@
   <main id="contenu-principal">
     <!-- Hero -->
     <section id="accueil" class="hero">
-      <img class="hero-bg" src="/assets/img/dishes/pizza-roquette.webp" alt="Pizza Roquette garnie de roquette fraîche et copeaux de parmesan" width="1280" height="720" fetchpriority="high">
+      <img class="hero-bg" src="/assets/img/dishes/pizza-roquette.webp" srcset="/assets/img/dishes/pizza-roquette-720.webp 720w, /assets/img/dishes/pizza-roquette.webp 1280w" sizes="100vw" alt="Pizza Roquette garnie de roquette fraîche et copeaux de parmesan" width="1280" height="720" fetchpriority="high" decoding="async">
       <div class="hero-overlay" aria-hidden="true"></div>
 
       <div class="container hero-content">
@@ -240,7 +241,7 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-media">
-            <img src="/assets/img/restaurant/salle-1.webp" alt="Salle chaleureuse aux murs terracotta du restaurant Little Italy à Carpentras" width="1024" height="771" loading="lazy">
+            <img src="/assets/img/restaurant/salle-1.webp" srcset="/assets/img/restaurant/salle-1-640.webp 640w, /assets/img/restaurant/salle-1.webp 1024w" sizes="(max-width: 960px) 100vw, 560px" alt="Salle chaleureuse aux murs terracotta du restaurant Little Italy à Carpentras" width="1024" height="771" loading="lazy" decoding="async">
             <div class="about-caption" data-i18n="aboutCaption">
               <strong>Notre salle à Carpentras</strong> — Ambiance conviviale, cuisine préparée à la minute sur place ou à emporter.
             </div>
@@ -775,7 +776,7 @@
             </div>
 
             <div class="storefront-hint">
-              <img src="/assets/img/restaurant/salle-5.webp" alt="Façade d'angle du restaurant Little Italy au 58 Avenue Pétrarque" width="104" height="76" loading="lazy">
+              <img src="/assets/img/restaurant/salle-5-240.webp" alt="Façade d'angle du restaurant Little Italy au 58 Avenue Pétrarque" width="104" height="76" loading="lazy" decoding="async">
               <p>
                 <strong data-i18n="storefrontTitle">Repérer facilement l’entrée</strong>
                 <span data-i18n="storefrontDesc">Notre façade d’angle se situe au 58 Avenue Pétrarque, à deux pas du centre historique de Carpentras.</span>
@@ -809,7 +810,7 @@
 
         <div class="reviews-box reviews-showcase">
           <button class="award-frame" type="button" data-lightbox="/assets/img/restaurant-guru-2026.webp" data-caption="Certificat Restaurant Guru 2026 — Meilleur Restaurant Italien à Carpentras">
-            <img src="/assets/img/restaurant-guru-2026.webp" alt="Certificat Restaurant Guru 2026 : Little Italy, Meilleur Restaurant Italien à Carpentras" width="220" height="311" loading="lazy">
+            <img src="/assets/img/restaurant-guru-2026-440.webp" alt="Certificat Restaurant Guru 2026 : Little Italy, Meilleur Restaurant Italien à Carpentras" width="220" height="311" loading="lazy" decoding="async">
             <span class="award-zoom-hint" data-i18n="awardZoom">Agrandir le certificat</span>
           </button>
 
@@ -898,8 +899,6 @@
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=7" defer></script>
-  <!-- Cloudflare Web Analytics -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "30e8cfd6b0c049ff968c8683a19893fc"}'></script>
+  <script src="/assets/js/main.js?v=8" defer></script>
 </body>
 </html>

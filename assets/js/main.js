@@ -1,6 +1,10 @@
 (function () {
   "use strict";
 
+  // Activate non-render-blocking Google Fonts stylesheet (CSP-safe)
+  const gf = document.getElementById("google-fonts");
+  if (gf) gf.media = "all";
+
   let currentLang = "fr";
   let announcementData = null;
 
