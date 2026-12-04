@@ -33,17 +33,17 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Little Italy Carpentras — Summary for AI">
 
+  <!-- Critical Stylesheet First (fastest FCP) -->
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=7">
+
   <!-- Google Fonts (non-render-blocking, CSP-safe) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link id="google-fonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Preload Hero LCP Image -->
-  <link rel="preload" as="image" href="/assets/img/dishes/pizza-roquette.webp" imagesrcset="/assets/img/dishes/pizza-roquette-720.webp 720w, /assets/img/dishes/pizza-roquette.webp 1280w" imagesizes="100vw" fetchpriority="high" type="image/webp">
-
-  <link rel="stylesheet" href="/assets/css/style.css?v=6">
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <!-- Preload Hero LCP Image (after CSS so it never delays FCP) -->
+  <link rel="preload" as="image" href="/assets/img/dishes/pizza-roquette.webp?v=2" imagesrcset="/assets/img/dishes/pizza-roquette-720.webp?v=2 720w, /assets/img/dishes/pizza-roquette.webp?v=2 1080w" imagesizes="100vw" fetchpriority="high" type="image/webp">
 
   <!-- Structured Data: Restaurant -->
   <script type="application/ld+json">
@@ -173,7 +173,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#accueil" aria-label="Little Italy Carpentras — Accueil">
-        <img class="brand-logo" src="/assets/img/logo.webp?v=2" alt="Logo Little Italy Carpentras" width="52" height="52">
+        <img class="brand-logo" src="/assets/img/logo.webp?v=3" alt="Logo Little Italy Carpentras" width="52" height="52">
         <span class="brand-text">
           <span class="brand-name">Little Italy</span>
           <span class="brand-sub" data-i18n="brandSub">Carpentras • Depuis 2013</span>
@@ -210,7 +210,7 @@
   <main id="contenu-principal">
     <!-- Hero -->
     <section id="accueil" class="hero">
-      <img class="hero-bg" src="/assets/img/dishes/pizza-roquette.webp" srcset="/assets/img/dishes/pizza-roquette-720.webp 720w, /assets/img/dishes/pizza-roquette.webp 1280w" sizes="100vw" alt="Pizza Roquette garnie de roquette fraîche et copeaux de parmesan" width="1280" height="720" fetchpriority="high" decoding="async">
+      <img class="hero-bg" src="/assets/img/dishes/pizza-roquette.webp?v=2" srcset="/assets/img/dishes/pizza-roquette-720.webp?v=2 720w, /assets/img/dishes/pizza-roquette.webp?v=2 1080w" sizes="100vw" alt="Pizza Roquette garnie de roquette fraîche et copeaux de parmesan" width="1080" height="608" fetchpriority="high" decoding="async">
       <div class="hero-overlay" aria-hidden="true"></div>
 
       <div class="container hero-content">
@@ -838,7 +838,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="/assets/img/logo.webp?v=2" alt="Logo Little Italy Carpentras" width="56" height="56" loading="lazy" style="border-radius:50%;">
+            <img src="/assets/img/logo.webp?v=3" alt="Logo Little Italy Carpentras" width="56" height="56" loading="lazy" style="border-radius:50%;">
             <strong>Little Italy Carpentras</strong>
           </div>
           <p style="margin:0 0 10px;max-width:340px;" data-i18n="footerTagline">
@@ -899,6 +899,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/main.js?v=8" defer></script>
+  <script src="/assets/js/main.min.js?v=9" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
